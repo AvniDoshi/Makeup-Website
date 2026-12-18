@@ -1,6 +1,6 @@
 # Mom's Makeup Guide
 
-A simple, personalized makeup tutorial website. The first complete tutorial is **At-Home Get-Together**, using the supplied portrait, face photo, brushes, and products.
+A simple, personalized makeup tutorial website with complete **At-Home Get-Together** and **Everyday Wear** tutorials, using the supplied portraits, face photo, brushes, and products.
 
 Open `index.html` in a browser, or serve the repository with any static web server.
 
@@ -12,4 +12,4 @@ Open `index.html` in a browser, or serve the repository with any static web serv
 - Explicit blending instructions and tool choice
 - Responsive design for phone, tablet, and desktop
 
-The other four requested looks remain labeled **coming soon** until their cover photos are supplied.
+The remaining requested looks stay labeled **coming soon** until their cover photos are supplied.

@@ -43,10 +43,18 @@
             </span>
           </button>
 
-          <article class="look-card coming-soon" aria-label="Daily makeup tutorial, coming soon">
-            <span class="placeholder-art" aria-hidden="true">Daily</span>
-            <span class="look-card-copy"><strong>Daily Makeup</strong><span>Cover photo coming soon</span></span>
-          </article>
+          <button class="look-card available-look" id="startEverydayTutorial" type="button">
+            <span class="look-image-wrap compact-cover">
+              <img src="public/assets/covers/everyday-wear.png" alt="Soft everyday makeup look" />
+              <span class="ready-pill">4 easy steps</span>
+            </span>
+            <span class="look-card-copy">
+              <span class="look-kicker">Light &amp; quick · about 8 minutes</span>
+              <strong>Everyday Wear</strong>
+              <span>Skin tint, blush, subtle nose contour, and a light lip.</span>
+              <span class="start-label">Start this tutorial</span>
+            </span>
+          </button>
           <article class="look-card coming-soon" aria-label="Indian wedding tutorial, coming soon">
             <span class="placeholder-art" aria-hidden="true">Wedding</span>
             <span class="look-card-copy"><strong>Indian Wedding</strong><span>Cover photo coming soon</span></span>
@@ -66,7 +74,7 @@
         <div class="tutorial-topbar">
           <button class="text-button" id="backToLooks" type="button">All looks</button>
           <div class="tutorial-title">
-            <span>At-Home Get-Together</span>
+            <span id="tutorialName">At-Home Get-Together</span>
             <strong id="stepCounter">Step 1 of 9</strong>
           </div>
           <button class="text-button" id="restartTutorial" type="button">Start over</button>
@@ -116,11 +124,11 @@
 
       <section class="finish-view" id="finishView" hidden>
         <div class="finish-card">
-          <img src="public/assets/covers/at-home-get-together.png" alt="Finished natural makeup look" />
+          <img id="finishImage" src="public/assets/covers/at-home-get-together.png" alt="Finished natural makeup look" />
           <div>
             <p class="eyebrow">All done</p>
-            <h2>Fresh, warm, and ready for company.</h2>
-            <p>The finished look keeps the skin natural, adds soft color to the cheeks, and gently defines the eyes.</p>
+            <h2 id="finishTitle">Fresh, warm, and ready for company.</h2>
+            <p id="finishDescription">The finished look keeps the skin natural, adds soft color to the cheeks, and gently defines the eyes.</p>
             <button class="primary-button" id="finishRestart" type="button">Do the tutorial again</button>
             <button class="secondary-button" id="finishHome" type="button">Choose another look</button>
           </div>
