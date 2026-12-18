@@ -7,6 +7,26 @@ const paths = {
   face: "public/assets/source/face-and-brushes/IMG_0592.jpeg"
 };
 
+// Clean, individual product shots from the brands' online product pages.
+const productImages = {
+  glazingMilk: "https://www.rhodeskin.com/cdn/shop/files/glazing-milk-standing_2480x.jpg?v=1701462677",
+  faceLotion: "https://www.rhodeskin.com/cdn/shop/products/brc-2000x2000_1_480x480.png?v=1677822162",
+  primer: "https://cdn.shopify.com/s/files/1/0661/2251/4520/files/82846_Closed_R_da7b8ca9-2bd8-4a61-b51c-fb11dc511da5.png?v=1778006929",
+  skinTint: "https://www.sephora.com/productimages/sku/s2333607-main-zoom.jpg",
+  concealer: "https://www.tower28beauty.com/cdn/shop/files/Swipe_20Serum_20Concealer_20_E2_80_94_C2_A001_3100a3f8-0eff-4bdf-811d-4d351c67fd02.webp?v=1762199919",
+  settingPowder: "https://www.sephora.com/productimages/sku/s870618-main-zoom.jpg",
+  contour: "https://www.sephora.com/productimages/sku/s1925874-main-zoom.jpg",
+  rhodeBlush: "https://www.rhodeskin.com/cdn/shop/files/tanline-main_e79dd56e-2264-4542-8247-40e659c3825b_480x480.png?v=1765924635",
+  rhodeBronzer: "https://www.rhodeskin.com/cdn/shop/files/bake-main_480x480.png?v=1780103534",
+  iliaBlush: "https://is4.revolveassets.com/images/p4/n/d/ILIR-WU416_V1.jpg",
+  diorHighlight: "https://www.sephora.com/productimages/sku/s2748739-main-zoom.jpg",
+  settingSpray: "https://cdn.shopify.com/s/files/1/0661/2251/4520/files/84759_Open_A_V9_R.png?v=1776967370",
+  browGel: "https://media.ulta.com/i/ulta/2156874?w=1080&fmt=auto",
+  lashCurler: "https://media.ulta.com/i/ulta/2574635?w=1080&fmt=auto",
+  mascara: "https://media.ulta.com/i/ulta/2574620?w=1080&fmt=auto",
+  lip: "https://media.ulta.com/i/ulta/2601593?w=1080&fmt=auto"
+};
+
 const productCrops = {
   glazingMilk: { x: 76, y: 34, zoom: 4.2 },
   primer: { x: 69, y: 69, zoom: 4.5 },
@@ -39,7 +59,16 @@ const overlay = {
   glow: `<path d="M1920 2110 Q2140 1910 2440 1980 M3310 1980 Q3590 1910 3790 2110" fill="none" stroke="#d99c43" stroke-width="78" stroke-linecap="round" opacity=".72"/><circle cx="2840" cy="1880" r="90" fill="#f1c77d" fill-opacity=".55" stroke="#a66b1f" stroke-width="25"/>`,
   lips: `<path d="M2520 2560 Q2830 2390 3170 2560 Q2870 2830 2520 2560Z" fill="#a84b64" fill-opacity=".58" stroke="#782f4a" stroke-width="32"/><path d="M2550 2560 Q2830 2640 3140 2560" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="24"/>`,
   nose: `<path d="M2725 1710 Q2675 2070 2670 2280 M2960 1710 Q3010 2070 3015 2280" fill="none" stroke="#8a593f" stroke-width="72" stroke-linecap="round" opacity=".68"/><path d="M2670 2280 Q2840 2380 3015 2280" fill="none" stroke="#8a593f" stroke-width="48" stroke-linecap="round" opacity=".66"/><path d="M2840 1770 L2840 2220" stroke="#f7d8c9" stroke-width="34" stroke-linecap="round" opacity=".9"/>`,
-  weddingGlow: `<path d="M2070 1510 Q2330 1370 2590 1480 M3130 1470 Q3410 1335 3690 1490" fill="none" stroke="#f2c56f" stroke-width="72" stroke-linecap="round" opacity=".8"/><path d="M1940 2010 Q2170 1830 2450 1910 M3290 1910 Q3570 1830 3780 2010" fill="none" stroke="#f2c56f" stroke-width="86" stroke-linecap="round" opacity=".8"/><path d="M2840 1680 L2840 2200" stroke="#f2c56f" stroke-width="58" stroke-linecap="round" opacity=".82"/><circle cx="2840" cy="2300" r="105" fill="#f2c56f" fill-opacity=".75" stroke="#a66b1f" stroke-width="24"/>`
+  weddingGlow: `<path d="M2070 1510 Q2330 1370 2590 1480 M3130 1470 Q3410 1335 3690 1490" fill="none" stroke="#f2c56f" stroke-width="72" stroke-linecap="round" opacity=".8"/><path d="M1940 2010 Q2170 1830 2450 1910 M3290 1910 Q3570 1830 3780 2010" fill="none" stroke="#f2c56f" stroke-width="86" stroke-linecap="round" opacity=".8"/><path d="M2840 1680 L2840 2200" stroke="#f2c56f" stroke-width="58" stroke-linecap="round" opacity=".82"/><circle cx="2840" cy="2300" r="105" fill="#f2c56f" fill-opacity=".75" stroke="#a66b1f" stroke-width="24"/>`,
+  facePerimeter: `<path d="M2840 820 C2260 800 1910 1160 1820 1690 C1730 2240 1940 2780 2390 3090 C2650 3270 3030 3270 3290 3090 C3740 2780 3950 2240 3860 1690 C3770 1160 3420 800 2840 820Z" fill="#d9758f" fill-opacity=".16" stroke="#782f4a" stroke-width="34" stroke-dasharray="72 42"/>`,
+  weddingConcealer: `<g fill="#ef9bad" stroke="#782f4a" stroke-width="24"><circle cx="2110" cy="1960" r="72"/><circle cx="2310" cy="1915" r="72"/><circle cx="2510" cy="1960" r="72"/><circle cx="3170" cy="1960" r="72"/><circle cx="3370" cy="1915" r="72"/><circle cx="3570" cy="1960" r="72"/><circle cx="2840" cy="1260" r="78"/><circle cx="2840" cy="2070" r="72"/><circle cx="2840" cy="2810" r="78"/><circle cx="2460" cy="2310" r="58"/><circle cx="3290" cy="2290" r="58"/></g><path d="M2040 2070 Q2320 1840 2590 2020 M3100 2020 Q3380 1840 3650 2070" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>`,
+  weddingPowder: `<path d="M2020 1860 Q2310 2110 2610 1870 M3070 1870 Q3370 2110 3670 1860" fill="none" stroke="#e9c9af" stroke-width="118" stroke-linecap="round" opacity=".72"/><path d="M2580 1160 Q2840 1050 3100 1160 L3030 1510 L2950 2310 Q2840 2400 2730 2310 L2650 1510Z" fill="#e9c9af" fill-opacity=".28" stroke="#9b6b4f" stroke-width="28" stroke-dasharray="55 36"/><ellipse cx="2840" cy="2780" rx="320" ry="170" fill="#e9c9af" fill-opacity=".34" stroke="#9b6b4f" stroke-width="28" stroke-dasharray="55 36"/>`,
+  weddingContour: `<path d="M1900 2330 Q2200 2180 2520 2140 M3780 2330 Q3490 2180 3180 2140 M1980 2700 Q2210 2980 2520 3070 M3700 2700 Q3470 2980 3160 3070" fill="none" stroke="#7a4938" stroke-width="92" stroke-linecap="round" opacity=".75"/><path d="M2590 1450 Q2730 1570 2735 2200 M3090 1450 Q2950 1570 2945 2200 M2720 2230 Q2840 2280 2960 2230 M2740 2360 Q2840 2400 2940 2360" fill="none" stroke="#7a4938" stroke-width="64" stroke-linecap="round" opacity=".82"/>`,
+  weddingBlush: `<ellipse cx="2240" cy="2190" rx="330" ry="235" transform="rotate(-12 2240 2190)" fill="#e67286" fill-opacity=".48" stroke="#782f4a" stroke-width="30"/><ellipse cx="3440" cy="2190" rx="330" ry="235" transform="rotate(12 3440 2190)" fill="#e67286" fill-opacity=".48" stroke="#782f4a" stroke-width="30"/><path d="M2290 2130 Q2090 2010 1930 1920 M3390 2130 Q3590 2010 3750 1920" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round"/>`,
+  bronzer: `<path d="M2200 1110 Q2840 820 3480 1110" fill="none" stroke="#9a5c3d" stroke-width="150" stroke-linecap="round" opacity=".58"/><path d="M1960 1370 Q1810 1620 1900 1900 M3720 1370 Q3870 1620 3780 1900" fill="none" stroke="#9a5c3d" stroke-width="145" stroke-linecap="round" opacity=".58"/>`,
+  powderBlush: `<ellipse cx="2240" cy="2190" rx="285" ry="190" transform="rotate(-12 2240 2190)" fill="#ee94a8" fill-opacity=".26" stroke="#8e3655" stroke-width="34" stroke-dasharray="48 30"/><ellipse cx="3440" cy="2190" rx="285" ry="190" transform="rotate(12 3440 2190)" fill="#ee94a8" fill-opacity=".26" stroke="#8e3655" stroke-width="34" stroke-dasharray="48 30"/>`,
+  settingSpray: `<path d="M2840 900 C2260 900 1910 1260 1850 1800 C1800 2360 2070 2860 2490 3090 C2710 3210 2970 3210 3190 3090 C3610 2860 3880 2360 3830 1800 C3770 1260 3420 900 2840 900Z" fill="#79bdd2" fill-opacity=".13" stroke="#38798f" stroke-width="32" stroke-dasharray="42 42"/><g fill="#79bdd2" opacity=".8"><circle cx="2280" cy="1320" r="35"/><circle cx="2740" cy="1160" r="30"/><circle cx="3280" cy="1320" r="38"/><circle cx="2040" cy="1780" r="32"/><circle cx="2520" cy="1880" r="36"/><circle cx="3120" cy="1800" r="32"/><circle cx="3630" cy="1780" r="36"/><circle cx="2160" cy="2360" r="34"/><circle cx="2750" cy="2260" r="38"/><circle cx="3370" cy="2360" r="34"/><circle cx="2550" cy="2780" r="32"/><circle cx="3150" cy="2770" r="36"/></g>`,
+  lashCurl: `<path d="M2020 1780 Q2320 1590 2640 1760 M3090 1750 Q3420 1570 3740 1760" fill="none" stroke="#782f4a" stroke-width="54" stroke-linecap="round"/><path d="M2070 1840 Q2320 1680 2590 1815 M3140 1805 Q3420 1665 3690 1835" fill="none" stroke="#f1b7c5" stroke-width="28" stroke-linecap="round"/>`
 };
 
 const atHomeSteps = [
@@ -217,7 +246,7 @@ const everydaySteps = [
   }
 ];
 
-const weddingSteps = [
+const legacyWeddingSteps = [
   {
     category: "Prep",
     title: "Press in the glazing milk",
@@ -363,6 +392,238 @@ const weddingSteps = [
   }
 ];
 
+const weddingSteps = [
+  {
+    category: "Prep",
+    title: "Press in Rhode Glazing Milk",
+    instruction: "Shake the bottle, pour Rhode Glazing Milk into clean hands, and press it over the entire face. Do not rub quickly; use slow, flat presses.",
+    amount: "How much: one generous splash for the face and neck.",
+    product: "Rhode Glazing Milk",
+    productPhoto: productImages.glazingMilk,
+    productImage: paths.products,
+    tool: "Clean hands",
+    toolImage: paths.products,
+    toolIcon: "👐",
+    blendTitle: "Yes — press with both hands",
+    blend: "Press until the surface feels hydrated but no longer wet.",
+    overlay: overlay.facePerimeter
+  },
+  {
+    category: "Moisturize",
+    title: "Apply face lotion, then wait",
+    instruction: "Smooth face lotion over the entire face, including the forehead, cheeks, nose, chin, and along the jaw. Keep it out of the eyes.",
+    amount: "How much: about a pea-sized amount.",
+    product: "Face lotion / Rhode Barrier Restore Cream",
+    productPhoto: productImages.faceLotion,
+    productImage: paths.products,
+    tool: "Clean fingertips",
+    toolImage: paths.products,
+    blendTitle: "Wait 2 full minutes",
+    blend: "Massage gently until even, then leave the skin alone for two minutes before primer.",
+    overlay: overlay.facePerimeter
+  },
+  {
+    category: "Prime",
+    title: "Tap on e.l.f. primer, then wait",
+    instruction: "Apply a thin layer of e.l.f. Power Grip Primer across the face, focusing beside the nose, through the center of the face, and anywhere makeup tends to fade.",
+    amount: "How much: one small pump. A thin layer is enough.",
+    product: "e.l.f. Power Grip Primer",
+    productPhoto: productImages.primer,
+    productImage: paths.products,
+    tool: "Clean fingertips",
+    toolImage: paths.products,
+    blendTitle: "Wait 2 full minutes",
+    blend: "Smooth once, then tap it in. Do not keep rubbing while it becomes tacky.",
+    overlay: overlay.facePerimeter
+  },
+  {
+    category: "Base",
+    title: "Blend a thin layer of skin tint",
+    instruction: "Dot skin tint across the forehead, both cheeks, the nose, and chin. Blend from the center outward and keep the layer thin at the hairline and jaw.",
+    amount: "How much: one pump for the full face; add only where more coverage is needed.",
+    product: "Skin tint",
+    productPhoto: productImages.skinTint,
+    productImage: paths.products,
+    tool: "Morphe M104 foundation brush",
+    toolImage: paths.morpheBrushes,
+    blendTitle: "Yes — brush, then beauty blender",
+    blend: "Spread with the M104, then bounce a damp beauty blender over the whole face to remove streaks.",
+    overlay: overlay.facePerimeter
+  },
+  {
+    category: "Conceal",
+    title: "Place concealer below the eyes and on corrections",
+    instruction: "Place three small dots below each eye — not directly against the lower lash line. Add small dots through the T-zone, on the chin, and only on other spots that need correcting.",
+    amount: "How much: three dots per eye and one tiny dot per correction area.",
+    product: "Tower 28 Swipe Serum Concealer",
+    productPhoto: productImages.concealer,
+    productImage: paths.products,
+    tool: "Concealer applicator, then damp beauty blender",
+    toolImage: paths.brushSet,
+    toolIcon: "💧",
+    blendTitle: "Blend upward with a beauty blender",
+    blend: "Bounce upward from each dot toward the under-eye. Never swipe, and do not place fresh concealer directly on the delicate under-eye.",
+    overlay: overlay.weddingConcealer
+  },
+  {
+    category: "Set",
+    title: "Blend concealer, then press in powder",
+    instruction: "First bounce the beauty blender over every concealed area. Tap the powder puff into Laura Mercier powder, work the powder into the back of your hand, then press it beneath the eyes, through the T-zone, on the chin, on corrected spots, and on any other oily areas.",
+    amount: "How much: the puff should look almost clean after you work it into your hand.",
+    product: "Laura Mercier Translucent Loose Setting Powder",
+    productPhoto: productImages.settingPowder,
+    productImage: paths.productsBoxes,
+    tool: "Damp beauty blender, then powder puff",
+    toolImage: paths.brushSet,
+    toolIcon: "◯",
+    blendTitle: "Yes — blender first, puff second",
+    blend: "Use the blender until concealer is smooth. With the puff, press and lift; never drag powder across the skin.",
+    overlay: overlay.weddingPowder
+  },
+  {
+    category: "Contour",
+    title: "Map the cheekbones, jaw, and button nose",
+    instruction: "Draw contour under each cheekbone and along the jaw. On the nose, draw two thin lines that connect upward toward the inner brows, one line across the nose, and one short line underneath the tip.",
+    amount: "How much: one thin pass for every line — do not build yet.",
+    product: "Contour stick",
+    productPhoto: productImages.contour,
+    productImage: paths.products,
+    tool: "Large M243 contour brush + small Cala contour brush",
+    toolImage: paths.morpheBrushes,
+    blendTitle: "Yes — two brushes, then beauty blender",
+    blend: "Use the larger contour brush on the jaw and cheekbones. Follow the existing nose lines with the small brush. Finish by bouncing a beauty blender over every edge.",
+    overlay: overlay.weddingContour
+  },
+  {
+    category: "Blush",
+    title: "Build Rhode blush from the hand",
+    instruction: "Swipe Rhode blush across the back of your hand. Load the blush brush there, then tap onto the apples of the cheeks and blend upward along the cheekbones.",
+    amount: "How much: start with one swipe shared between both cheeks.",
+    product: "Rhode Pocket Blush — Tan Line",
+    productPhoto: productImages.rhodeBlush,
+    productImage: paths.productsBoxes,
+    tool: "Morphe M105 blush brush",
+    toolImage: paths.morpheBrushes,
+    blendTitle: "Yes — focus on the apples, then lift",
+    blend: "Use gentle tapping on the roundest part of each cheek, then sweep the leftover color upward along the cheekbone.",
+    overlay: overlay.weddingBlush
+  },
+  {
+    category: "Bronzer",
+    title: "Warm the temples and forehead",
+    instruction: "Apply Rhode bronzer at both temples and in a soft band across the very top of the forehead, close to the hairline.",
+    amount: "How much: one light layer; keep the center of the forehead sheer.",
+    product: "Rhode Pocket Bronze — Bake",
+    productPhoto: productImages.rhodeBronzer,
+    productImage: paths.products,
+    tool: "Large Cala bronzer brush",
+    toolImage: paths.brushSet,
+    blendTitle: "Yes — large bronzer brush",
+    blend: "Buff in small circles at the temples and sweep across the hairline until there is no visible edge.",
+    overlay: overlay.bronzer
+  },
+  {
+    category: "Powder blush",
+    title: "Set the blush very lightly",
+    instruction: "Place the ILIA powder blush directly over the Rhode blush that is already on the cheeks. Keep this layer very light.",
+    amount: "How much: touch the brush to the powder once, then tap off nearly all of it.",
+    product: "ILIA Soft Focus Blurring Blush — Glimpse",
+    productPhoto: productImages.iliaBlush,
+    productImage: paths.products,
+    tool: "Morphe M105 blush brush",
+    toolImage: paths.morpheBrushes,
+    blendTitle: "Yes — one soft veil",
+    blend: "Tap once over each cheek and stop. Do not pull this layer closer to the nose.",
+    overlay: overlay.powderBlush
+  },
+  {
+    category: "Highlight",
+    title: "Tap Dior highlight onto the exact high points",
+    instruction: "With a fingertip, tap Dior Forever Glow Maximizer directly under each brow, on the high points of both cheeks, down the bridge of the nose, and on the tip of the nose.",
+    amount: "How much: one tiny dot shared between both brows and cheeks, plus the smallest touch for the nose.",
+    product: "Dior Forever Glow Maximizer",
+    productPhoto: productImages.diorHighlight,
+    productImage: paths.products,
+    tool: "Ring finger",
+    toolImage: paths.products,
+    blendTitle: "Yes — fingertip only",
+    blend: "Tap until every edge disappears. Do not swipe and do not bring cheek highlight toward the center of the face.",
+    overlay: overlay.weddingGlow
+  },
+  {
+    category: "Set",
+    title: "Mist the whole face",
+    instruction: "Shake the e.l.f. setting spray. Close the eyes and mist evenly over the entire face from about six inches away.",
+    amount: "How much: three to four light sprays in an X and T pattern.",
+    product: "e.l.f. Power Grip Dewy Setting Spray",
+    productPhoto: productImages.settingSpray,
+    productImage: paths.products,
+    tool: "Built-in spray nozzle",
+    toolImage: paths.products,
+    toolIcon: "💦",
+    blendTitle: "No touching afterward",
+    blend: "Let the mist air-dry completely. Do not press a sponge into the face while it is wet.",
+    overlay: overlay.settingSpray
+  },
+  {
+    category: "Brows",
+    title: "Brush brows upward and shape",
+    instruction: "Use e.l.f. clear brow gel to brush the front of each brow upward, then angle the hairs outward as you move toward the tail.",
+    amount: "How much: wipe excess gel from the wand first.",
+    product: "e.l.f. Clear Brow & Lash Mascara",
+    productPhoto: productImages.browGel,
+    productImage: paths.products,
+    tool: "Built-in brow spoolie",
+    toolImage: paths.products,
+    blendTitle: "Shape while the gel is wet",
+    blend: "Use the clean side of the spoolie to separate any hairs that clump together.",
+    overlay: overlay.brows
+  },
+  {
+    category: "Lashes",
+    title: "Curl the lashes",
+    instruction: "Open the lash curler, place the upper lashes gently inside at the roots, and squeeze softly. Repeat once at the middle of the lashes.",
+    amount: "How much: two gentle squeezes per eye — never pull.",
+    product: "Eyelash curler",
+    productPhoto: productImages.lashCurler,
+    productImage: paths.mascara,
+    tool: "Eyelash curler",
+    toolImage: paths.mascara,
+    toolIcon: "⌒",
+    blendTitle: "No blending needed",
+    blend: "Curl before mascara only. Release the curler fully before moving it away from the eye.",
+    overlay: overlay.lashCurl
+  },
+  {
+    category: "Mascara",
+    title: "Apply mascara",
+    instruction: "Place the Maybelline Sky High wand at the roots of the upper lashes. Wiggle once, then pull upward through the tips.",
+    amount: "How much: one even coat; add a second coat only to the outer upper lashes.",
+    product: "Maybelline Lash Sensational Sky High Mascara",
+    productPhoto: productImages.mascara,
+    productImage: paths.mascara,
+    tool: "Mascara wand",
+    toolImage: paths.mascara,
+    blendTitle: "Separate while still wet",
+    blend: "Use the tip of the wand to separate clumps. Let the first eye dry before looking downward.",
+    overlay: overlay.lashes
+  },
+  {
+    category: "Lips",
+    title: "Finish with the rose lip",
+    instruction: "Apply the rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
+    amount: "How much: one even layer, then blot once.",
+    product: "Rose-toned lipstick",
+    productPhoto: productImages.lip,
+    productImage: paths.products,
+    tool: "Clean fingertip",
+    toolImage: paths.products,
+    blendTitle: "Yes — fingertip",
+    blend: "Tap around the edges, blot once, and add one final touch only at the center of the lips.",
+    overlay: overlay.lips
+  }
+];
+
 const tutorials = {
   atHome: {
     name: "At-Home Get-Together",
@@ -399,6 +660,7 @@ function showView(view) {
 }
 
 function productDisplay(step) {
+  if (step.productPhoto) return { source: step.productPhoto, fit: "contain" };
   const name = step.product.toLowerCase();
   if (name.includes("glazing milk")) return { source: paths.products, focus: productCrops.glazingMilk };
   if (name.includes("power grip")) return { source: paths.products, focus: productCrops.primer };
@@ -415,6 +677,7 @@ function productDisplay(step) {
 }
 
 function toolDisplay(step) {
+  if (step.toolIcon) return { icon: step.toolIcon };
   const name = step.tool.toLowerCase();
   if (name.includes("m105")) return { source: paths.morpheBrushes, focus: brushCrops.blush };
   if (name.includes("m104")) return { source: paths.morpheBrushes, focus: brushCrops.foundation };
@@ -443,7 +706,7 @@ function setFocusedVisual(img, display, label) {
   img.src = display.source;
   img.alt = label;
   box.style.backgroundImage = `url("${display.source}")`;
-  box.style.backgroundSize = display.focus ? `${display.focus.zoom * 100}% auto` : "cover";
+  box.style.backgroundSize = display.focus ? `${display.focus.zoom * 100}% auto` : (display.fit || "cover");
   box.style.backgroundPosition = display.focus ? `${display.focus.x}% ${display.focus.y}%` : "center";
 }
 
