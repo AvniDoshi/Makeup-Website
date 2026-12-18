@@ -7,6 +7,27 @@ const paths = {
   face: "public/assets/source/face-and-brushes/IMG_0592.jpeg"
 };
 
+const productCrops = {
+  glazingMilk: { x: 76, y: 34, zoom: 4.2 },
+  primer: { x: 69, y: 69, zoom: 4.5 },
+  concealer: { x: 54, y: 69, zoom: 4.5 },
+  blush: { x: 29, y: 69, zoom: 4.4 },
+  powder: { x: 81, y: 56, zoom: 3.8 },
+  brow: { x: 11, y: 39, zoom: 4.4 },
+  mascara: { x: 50, y: 78, zoom: 2.5 },
+  highlighter: { x: 43, y: 34, zoom: 4.5 },
+  skinTint: { x: 43, y: 70, zoom: 4.4 },
+  contour: { x: 29, y: 70, zoom: 4.4 },
+  lip: { x: 89, y: 66, zoom: 4.2 }
+};
+
+const brushCrops = {
+  blush: { x: 26, y: 52, zoom: 2.5 },
+  foundation: { x: 50, y: 52, zoom: 2.5 },
+  contour: { x: 75, y: 52, zoom: 2.6 },
+  calaLarge: { x: 12, y: 45, zoom: 3.2 }
+};
+
 const overlay = {
   fullFace: `<ellipse cx="2840" cy="2660" rx="1120" ry="1130" fill="#d9758f" fill-opacity=".24" stroke="#782f4a" stroke-width="34" stroke-dasharray="72 42"/>`,
   centerFace: `<path d="M2500 1710 C2790 1600 3120 1620 3320 1760 L3280 2990 C3060 3190 2670 3190 2450 2980 Z" fill="#d9758f" fill-opacity=".24" stroke="#782f4a" stroke-width="34" stroke-dasharray="70 42"/>`,
@@ -377,6 +398,55 @@ function showView(view) {
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+function productDisplay(step) {
+  const name = step.product.toLowerCase();
+  if (name.includes("glazing milk")) return { source: paths.products, focus: productCrops.glazingMilk };
+  if (name.includes("power grip")) return { source: paths.products, focus: productCrops.primer };
+  if (name.includes("tower 28")) return { source: paths.products, focus: productCrops.concealer };
+  if (name.includes("rhode cheek")) return { source: paths.products, focus: productCrops.blush };
+  if (name.includes("laura mercier")) return { source: paths.productsBoxes, focus: productCrops.powder };
+  if (name.includes("brow")) return { source: paths.products, focus: productCrops.brow };
+  if (name.includes("mascara")) return { source: paths.mascara, focus: productCrops.mascara };
+  if (name.includes("dior")) return { source: paths.products, focus: productCrops.highlighter };
+  if (name.includes("skin tint")) return { source: paths.products, focus: productCrops.skinTint };
+  if (name.includes("contour")) return { source: paths.products, focus: productCrops.contour };
+  if (name.includes("lipstick")) return { source: paths.products, focus: productCrops.lip };
+  return { source: step.productImage, focus: null };
+}
+
+function toolDisplay(step) {
+  const name = step.tool.toLowerCase();
+  if (name.includes("m105")) return { source: paths.morpheBrushes, focus: brushCrops.blush };
+  if (name.includes("m104")) return { source: paths.morpheBrushes, focus: brushCrops.foundation };
+  if (name.includes("m243")) return { source: paths.morpheBrushes, focus: brushCrops.contour };
+  if (name.includes("powder puff")) return { icon: "◯" };
+  if (name.includes("beauty blender")) return { icon: "💧" };
+  if (name.includes("fingertip") || name.includes("finger")) return { icon: "☝️" };
+  if (name.includes("brow brush")) return { source: paths.products, focus: productCrops.brow };
+  if (name.includes("mascara wand")) return { source: paths.mascara, focus: productCrops.mascara };
+  if (name.includes("cala")) return { source: paths.brushSet, focus: brushCrops.calaLarge };
+  return { source: step.toolImage, focus: null };
+}
+
+function setFocusedVisual(img, display, label) {
+  const box = img.parentElement;
+  box.setAttribute("role", "img");
+  box.setAttribute("aria-label", label);
+  box.classList.toggle("is-icon", Boolean(display.icon));
+  box.dataset.icon = display.icon || "";
+  if (display.icon) {
+    box.style.backgroundImage = "none";
+    img.removeAttribute("src");
+    img.alt = "";
+    return;
+  }
+  img.src = display.source;
+  img.alt = label;
+  box.style.backgroundImage = `url("${display.source}")`;
+  box.style.backgroundSize = display.focus ? `${display.focus.zoom * 100}% auto` : "cover";
+  box.style.backgroundPosition = display.focus ? `${display.focus.x}% ${display.focus.y}%` : "center";
+}
+
 function renderStep() {
   const tutorial = tutorials[activeTutorialKey];
   const steps = tutorial.steps;
@@ -386,11 +456,9 @@ function renderStep() {
   $("stepInstruction").textContent = step.instruction;
   $("amountNote").textContent = step.amount;
   $("productName").textContent = step.product;
-  $("productImage").src = step.productImage;
-  $("productImage").alt = `Photo containing ${step.product}`;
+  setFocusedVisual($("productImage"), productDisplay(step), `Photo of ${step.product}`);
   $("toolName").textContent = step.tool;
-  $("toolImage").src = step.toolImage;
-  $("toolImage").alt = `Photo showing ${step.tool}`;
+  setFocusedVisual($("toolImage"), toolDisplay(step), `Picture of ${step.tool}`);
   $("blendTitle").textContent = step.blendTitle;
   $("blendInstruction").textContent = step.blend;
   $("faceOverlay").innerHTML = step.overlay;
