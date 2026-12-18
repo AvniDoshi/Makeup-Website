@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#782f4a" />
+    <meta name="description" content="Simple, personalized makeup tutorials with step-by-step face maps, products, brushes, and blending directions." />
+    <title>Mom's Makeup Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the tutorial</a>
+    <header class="site-header">
+      <button class="brand" id="homeButton" type="button" aria-label="Go to tutorial choices">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mom's Makeup Guide</span>
+      </button>
+      <span class="header-note">Made just for you</span>
+    </header>
+
+    <main id="main">
+      <section class="home-view" id="homeView">
+        <div class="hero-copy">
+          <p class="eyebrow">Your looks, made simple</p>
+          <h1>What are we getting ready for?</h1>
+          <p>Choose a look and follow one clear step at a time. Every step shows exactly where the makeup goes, which product to pick up, and how to blend it.</p>
+        </div>
+
+        <div class="look-grid" aria-label="Makeup tutorials">
+          <button class="look-card featured" id="startTutorial" type="button">
+            <span class="look-image-wrap">
+              <img src="public/assets/covers/at-home-get-together.png" alt="Natural makeup look for an at-home get-together" />
+              <span class="ready-pill">Ready to try</span>
+            </span>
+            <span class="look-card-copy">
+              <span class="look-kicker">Soft &amp; natural · about 15 minutes</span>
+              <strong>At-Home Get-Together</strong>
+              <span>A fresh base, warm cheeks, tidy brows, and soft lashes.</span>
+              <span class="start-label">Start this tutorial</span>
+            </span>
+          </button>
+
+          <article class="look-card coming-soon" aria-label="Daily makeup tutorial, coming soon">
+            <span class="placeholder-art" aria-hidden="true">Daily</span>
+            <span class="look-card-copy"><strong>Daily Makeup</strong><span>Cover photo coming soon</span></span>
+          </article>
+          <article class="look-card coming-soon" aria-label="Indian wedding tutorial, coming soon">
+            <span class="placeholder-art" aria-hidden="true">Wedding</span>
+            <span class="look-card-copy"><strong>Indian Wedding</strong><span>Cover photo coming soon</span></span>
+          </article>
+          <article class="look-card coming-soon" aria-label="Dinner date tutorial, coming soon">
+            <span class="placeholder-art" aria-hidden="true">Dinner</span>
+            <span class="look-card-copy"><strong>Dinner Date</strong><span>Cover photo coming soon</span></span>
+          </article>
+          <article class="look-card coming-soon" aria-label="Evening with friends tutorial, coming soon">
+            <span class="placeholder-art" aria-hidden="true">Evening</span>
+            <span class="look-card-copy"><strong>Evening with Friends</strong><span>Cover photo coming soon</span></span>
+          </article>
+        </div>
+      </section>
+
+      <section class="tutorial-view" id="tutorialView" hidden>
+        <div class="tutorial-topbar">
+          <button class="text-button" id="backToLooks" type="button">All looks</button>
+          <div class="tutorial-title">
+            <span>At-Home Get-Together</span>
+            <strong id="stepCounter">Step 1 of 9</strong>
+          </div>
+          <button class="text-button" id="restartTutorial" type="button">Start over</button>
+        </div>
+
+        <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
+
+        <div class="tutorial-layout" aria-live="polite">
+          <div class="face-panel">
+            <div class="face-map" id="faceMap">
+              <img src="public/assets/source/face-and-brushes/IMG_0592.jpeg" alt="Face showing where to place the product in this step" />
+              <svg id="faceOverlay" viewBox="0 0 5712 4284" role="img" aria-label="Colored guide marking where to apply this step"></svg>
+              <span class="placement-key"><i></i> Put product here</span>
+            </div>
+          </div>
+
+          <article class="step-panel">
+            <p class="eyebrow" id="stepCategory">Prep</p>
+            <h2 id="stepTitle">Wake up the skin</h2>
+            <p class="step-instruction" id="stepInstruction"></p>
+
+            <div class="how-much" id="amountNote"></div>
+
+            <div class="detail-grid">
+              <section class="detail-card">
+                <div class="detail-image"><img id="productImage" src="" alt="" /></div>
+                <div><span class="detail-label">Product</span><strong id="productName"></strong></div>
+              </section>
+              <section class="detail-card">
+                <div class="detail-image"><img id="toolImage" src="" alt="" /></div>
+                <div><span class="detail-label">Use</span><strong id="toolName"></strong></div>
+              </section>
+            </div>
+
+            <section class="blend-card" id="blendCard">
+              <span class="blend-icon" aria-hidden="true">↻</span>
+              <div><span class="detail-label">Blend after?</span><strong id="blendTitle"></strong><p id="blendInstruction"></p></div>
+            </section>
+
+            <div class="step-actions">
+              <button class="secondary-button" id="previousStep" type="button">Previous</button>
+              <button class="primary-button" id="nextStep" type="button">Next step</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="finish-view" id="finishView" hidden>
+        <div class="finish-card">
+          <img src="public/assets/covers/at-home-get-together.png" alt="Finished natural makeup look" />
+          <div>
+            <p class="eyebrow">All done</p>
+            <h2>Fresh, warm, and ready for company.</h2>
+            <p>The finished look keeps the skin natural, adds soft color to the cheeks, and gently defines the eyes.</p>
+            <button class="primary-button" id="finishRestart" type="button">Do the tutorial again</button>
+            <button class="secondary-button" id="finishHome" type="button">Choose another look</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
