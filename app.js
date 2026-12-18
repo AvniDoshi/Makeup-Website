@@ -25,22 +25,22 @@ const faceGuides = {
 
 // Clean, individual product shots from the brands' online product pages.
 const productImages = {
-  glazingMilk: "https://www.rhodeskin.com/cdn/shop/files/glazing-milk-standing_2480x.jpg?v=1701462677",
+  glazingMilk: "public/assets/product-images/rhode-glazing-milk.png",
   faceLotion: "https://www.rhodeskin.com/cdn/shop/products/brc-2000x2000_1_480x480.png?v=1677822162",
   primer: "https://cdn.shopify.com/s/files/1/0661/2251/4520/files/82846_Closed_R_da7b8ca9-2bd8-4a61-b51c-fb11dc511da5.png?v=1778006929",
-  skinTint: "https://auviraskincare.com/cdn/shop/files/jung-saem-mool-front-packaging_1000x.jpg?v=1782840353",
+  skinTint: "public/assets/product-images/jung-saem-mool-cushion.png",
   concealer: "https://www.tower28beauty.com/cdn/shop/files/Swipe_20Serum_20Concealer_20_E2_80_94_C2_A001_3100a3f8-0eff-4bdf-811d-4d351c67fd02.webp?v=1762199919",
   settingPowder: "https://www.sephora.com/productimages/sku/s870618-main-zoom.jpg",
   contour: "https://www.dior.com/dw/image/v2/BGXS_PRD/on/demandware.static/-/Sites-master_dior/default/dw1349ee5f/Y0382001/Y0382001_C045300003_E01_RHC.jpg?sw=800",
   rhodeBlush: "https://www.rhodeskin.com/cdn/shop/files/tanline-main_e79dd56e-2264-4542-8247-40e659c3825b_480x480.png?v=1765924635",
   rhodeBronzer: "https://www.rhodeskin.com/cdn/shop/files/bake-main_480x480.png?v=1780103534",
-  iliaBlush: "https://is4.revolveassets.com/images/p4/n/d/ILIR-WU416_V1.jpg",
+  iliaBlush: "public/assets/product-images/ilia-powder-blush.png",
   diorHighlight: "https://media.johnlewiscontent.com/i/JohnLewis/111861964?%24background-off-white%24=&fmt=auto",
   settingSpray: "https://cdn.shopify.com/s/files/1/0661/2251/4520/files/84759_Open_A_V9_R.png?v=1776967370",
-  browGel: "https://media.ulta.com/i/ulta/2156874?w=1080&fmt=auto",
-  lashCurler: "https://media.ulta.com/i/ulta/2574635?w=1080&fmt=auto",
-  mascara: "https://media.ulta.com/i/ulta/2574620?w=1080&fmt=auto",
-  lip: "https://media.ulta.com/i/ulta/2601593?w=1080&fmt=auto"
+  browGel: "public/assets/product-images/elf-brow-gel.png",
+  lashCurler: "public/assets/product-images/eyelash-curler.png",
+  mascara: "public/assets/product-images/maybelline-sky-high-mascara.png",
+  lip: "public/assets/product-images/estee-lauder-rose-lipstick.png"
 };
 
 const productCrops = {
@@ -92,39 +92,40 @@ const atHomeSteps = [
   {
     category: "Prep",
     title: "Wake up the skin",
-    instruction: "Pour a small amount of Rhode Glazing Milk into your palm. Press it gently over your face, starting on the cheeks and working outward.",
+    instruction: "Pour a small amount of Rhode Glazing Milk into your palm. Press it gently over your face, starting on the cheeks and working outward. Continue pressing until the skin feels comfortable, not wet, then leave it alone for about 30 seconds.",
     amount: "How much: one small splash for the whole face.",
     product: "Rhode Glazing Milk",
+    productPhoto: productImages.glazingMilk,
     productImage: paths.productsBoxes,
     tool: "Clean fingertips",
     toolImage: paths.products,
-    blendTitle: "Yes — press with your hands",
-    blend: "Pat until the skin feels comfortable, not wet. Wait about 30 seconds.",
+    blendTitle: "No",
+    blend: "No blending is needed after application.",
     overlay: overlay.fullFace
   },
   {
     category: "Base",
     title: "Grip the makeup",
-    instruction: "Smooth a very thin layer of e.l.f. Power Grip Primer over the center of the face and anywhere makeup usually fades. Keep it away from the eyes.",
+    instruction: "Smooth a very thin layer of e.l.f. Power Grip Primer over the center of the face and anywhere makeup usually fades. Keep it away from the eyes. Tap it into place, then leave it alone for 30 seconds before the next step.",
     amount: "How much: one small pump. More will feel sticky.",
     product: "e.l.f. Power Grip Primer",
     productImage: paths.products,
     tool: "Clean fingertips",
     toolImage: paths.products,
-    blendTitle: "Yes — smooth, then tap",
-    blend: "Use fingertips only. Let it sit for 30 seconds before the next step.",
+    blendTitle: "No",
+    blend: "No additional blending is needed after it has been tapped into place.",
     overlay: overlay.centerFace
   },
   {
     category: "Conceal",
     title: "Brighten only where needed",
     instruction: "Place two or three tiny dots of Tower 28 concealer under each eye, concentrating near the inner corner. Add one dot over any spot you want to soften.",
-    amount: "How much: a few dots — do not paint a full triangle.",
+    amount: "How much: a few dots, do not paint a full triangle.",
     product: "Tower 28 concealer",
     productImage: paths.products,
     tool: "Damp beauty blender",
     toolImage: paths.brushSet,
-    blendTitle: "Yes — damp beauty blender",
+    blendTitle: "Yes: damp beauty blender",
     blend: "Bounce gently from the outer edge inward. Do not rub or drag the skin.",
     overlay: overlay.underEyes
   },
@@ -133,11 +134,11 @@ const atHomeSteps = [
     title: "Add a warm flush",
     instruction: "Tap the Rhode cheek color in Tan Line onto the high, outer part of each cheek. Keep the color above the hollow of the cheek and away from the nose.",
     amount: "How much: one light tap per cheek; add another only if needed.",
-    product: "Rhode cheek color — Tan Line",
+    product: "Rhode cheek color, Tan Line",
     productImage: paths.productsBoxes,
     tool: "Morphe M105 blush brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — blush brush",
+    blendTitle: "Yes: blush brush",
     blend: "Tap upward toward the temple with the M105. Finish with two soft circles at the edges.",
     overlay: overlay.cheeks
   },
@@ -150,7 +151,7 @@ const atHomeSteps = [
     productImage: paths.productsBoxes,
     tool: "Powder puff",
     toolImage: paths.brushSet,
-    blendTitle: "No extra blending",
+    blendTitle: "No",
     blend: "Press and lift with the puff. If it looks powdery, sweep once with the large Cala blending brush.",
     overlay: overlay.powder
   },
@@ -159,38 +160,41 @@ const atHomeSteps = [
     title: "Lift and tidy the brows",
     instruction: "Use the e.l.f. brow product to brush hairs upward at the front, then outward through the tail. Keep the shape soft and natural.",
     amount: "How much: wipe excess from the wand before touching the brows.",
-    product: "e.l.f. brow product",
+    product: "e.l.f. Clear Brow & Lash Mascara",
+    productPhoto: productImages.browGel,
     productImage: paths.products,
     tool: "Built-in brow brush",
     toolImage: paths.products,
-    blendTitle: "No blending needed",
+    blendTitle: "No",
     blend: "Run the clean side of the brush through once if any area looks heavy.",
     overlay: overlay.brows
   },
   {
     category: "Eyes",
     title: "Define the lashes softly",
-    instruction: "Place the Maybelline Sky High wand at the root of the upper lashes. Wiggle once, then pull upward. Use what is left on the wand for the outer lower lashes.",
+    instruction: "Place the Maybelline Sky High wand at the root of the upper lashes. Wiggle once, then pull upward. Use what is left on the wand for the outer lower lashes. Separate any clumps while the mascara is still wet, then let the first eye dry before looking down.",
     amount: "How much: one thin coat for this natural look.",
     product: "Maybelline Sky High mascara",
+    productPhoto: productImages.mascara,
     productImage: paths.mascara,
     tool: "Mascara wand",
     toolImage: paths.mascara,
-    blendTitle: "No blending needed",
-    blend: "Comb through while still wet if lashes stick together. Let the first eye dry before looking down.",
+    blendTitle: "No",
+    blend: "No blending is needed after application.",
     overlay: overlay.lashes
   },
   {
     category: "Lips",
     title: "Press on a soft rose lip",
-    instruction: "Use the rose-toned lipstick from the black tube shown in the product photo. Tap it onto the center of the lips, then press the color outward with a fingertip for a softer edge.",
-    amount: "How much: one light layer — keep the natural lip color showing through.",
-    product: "Rose lipstick — black tube in the product photo",
+    instruction: "Apply a rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
+    amount: "How much: one light layer, keep the natural lip color showing through.",
+    product: "Estée Lauder rose lipstick",
+    productPhoto: productImages.lip,
     productImage: paths.products,
     tool: "Clean fingertip",
     toolImage: paths.products,
-    blendTitle: "Yes — fingertip",
-    blend: "Tap around the lip line until the edge looks soft. Blot once with a tissue if it feels heavy.",
+    blendTitle: "Yes: fingertip",
+    blend: "Tap around the edges, blot once, and add one final touch of lipstick again only at the center of the lips.",
     overlay: overlay.lips
   },
   {
@@ -198,12 +202,12 @@ const atHomeSteps = [
     title: "Add a quiet glow",
     instruction: "Tap a tiny amount of Dior Forever Glow Maximizer onto the tops of the cheekbones. Use the smallest leftover amount on the bridge of the nose.",
     amount: "How much: one tiny dot split between both cheeks.",
-    product: "Dior Forever Glow Maximizer — 017 Nude",
+    product: "Dior Forever Glow Maximizer, 017 Nude",
     productPhoto: productImages.diorHighlight,
     productImage: paths.products,
     tool: "Ring finger",
     toolImage: paths.products,
-    blendTitle: "Yes — fingertip",
+    blendTitle: "Yes: fingertip",
     blend: "Tap until there are no edges. Do not swipe over the powder underneath.",
     overlay: overlay.glow
   }
@@ -215,12 +219,12 @@ const everydaySteps = [
     title: "Even the skin lightly",
     instruction: "Dot the skin tint across the forehead, cheeks, nose, and chin. Keep the layer sheer so natural skin still shows through.",
     amount: "How much: one small pump for the whole face.",
-    product: "JUNG SAEM MOOL PDRN Serum Skin Tint",
+    product: "JUNG SAEM MOOL Essential Skin Nuder Cushion",
     productPhoto: productImages.skinTint,
     productImage: paths.products,
     tool: "Morphe M104 foundation brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — brush, then beauty blender",
+    blendTitle: "Yes: brush, then beauty blender",
     blend: "Spread outward with the M104, then bounce a damp beauty blender over any streaks. Do not add a second layer unless truly needed.",
     overlay: overlay.fullFace
   },
@@ -229,11 +233,11 @@ const everydaySteps = [
     title: "Tap on Rhode blush",
     instruction: "Place the Rhode blush in Tan Line on the high, outer half of each cheek. Keep it soft and lifted rather than bringing it close to the nose.",
     amount: "How much: one light tap per cheek.",
-    product: "Rhode cheek color — Tan Line",
+    product: "Rhode cheek color, Tan Line",
     productImage: paths.productsBoxes,
     tool: "Morphe M105 blush brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — blush brush",
+    blendTitle: "Yes: blush brush",
     blend: "Tap upward toward the temples with the M105. Use the clean edge of the brush to soften the outline.",
     overlay: overlay.cheeks
   },
@@ -241,26 +245,27 @@ const everydaySteps = [
     category: "Contour",
     title: "Add a little nose contour",
     instruction: "Place two very thin contour lines down the sides of the nose, beginning below the inner brows. Add the smallest curved line beneath the tip.",
-    amount: "How much: barely touch the product before applying — this should look like a soft shadow.",
-    product: "Contour product — brown stick in the product photo",
+    amount: "How much: barely touch the product before applying, this should look like a soft shadow.",
+    product: "Contour product, brown stick in the product photo",
     productImage: paths.products,
     tool: "Morphe M243 contour brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — small contour brush",
+    blendTitle: "Yes: small contour brush",
     blend: "Use the M243 to blend each line downward and inward. Finish by tapping once with the beauty blender so no hard line remains.",
     overlay: overlay.nose
   },
   {
     category: "Lips",
     title: "Finish with a light lip",
-    instruction: "Tap the rose-toned lipstick from the black tube onto the center of the lips. Press the color outward with a fingertip for a light, blurred finish.",
+    instruction: "Apply a rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
     amount: "How much: one sheer layer.",
-    product: "Rose lipstick — black tube in the product photo",
+    product: "Estée Lauder rose lipstick",
+    productPhoto: productImages.lip,
     productImage: paths.products,
     tool: "Clean fingertip",
     toolImage: paths.products,
-    blendTitle: "Yes — fingertip",
-    blend: "Tap around the lip line until the edge is soft, then blot once with a tissue.",
+    blendTitle: "Yes: fingertip",
+    blend: "Tap around the edges, blot once, and add one final touch of lipstick again only at the center of the lips.",
     overlay: overlay.lips
   }
 ];
@@ -269,27 +274,28 @@ const legacyWeddingSteps = [
   {
     category: "Prep",
     title: "Press in the glazing milk",
-    instruction: "Press Rhode Glazing Milk over the whole face with clean hands. Concentrate on the cheeks and forehead so the skin looks comfortable and hydrated.",
+    instruction: "Press Rhode Glazing Milk over the whole face with clean hands. Concentrate on the cheeks and forehead until the skin looks comfortable and hydrated, then leave it alone for about 30 seconds.",
     amount: "How much: one small splash for the whole face.",
     product: "Rhode Glazing Milk",
+    productPhoto: productImages.glazingMilk,
     productImage: paths.productsBoxes,
     tool: "Clean fingertips",
     toolImage: paths.products,
-    blendTitle: "Yes — press with your hands",
-    blend: "Pat until the surface no longer feels wet, then wait about 30 seconds.",
+    blendTitle: "No",
+    blend: "No blending is needed after application.",
     overlay: overlay.fullFace
   },
   {
     category: "Prime",
     title: "Help the full look last",
-    instruction: "Smooth a thin layer of e.l.f. Power Grip Primer over the center of the face, beside the nose, and across the chin. Avoid the eyelids.",
+    instruction: "Smooth a thin layer of e.l.f. Power Grip Primer over the center of the face, beside the nose, and across the chin. Avoid the eyelids. Tap the final layer into place, then leave it alone for 30 seconds.",
     amount: "How much: one small pump.",
     product: "e.l.f. Power Grip Primer",
     productImage: paths.products,
     tool: "Clean fingertips",
     toolImage: paths.products,
-    blendTitle: "Yes — smooth, then tap",
-    blend: "Tap the final layer into place and let it sit for 30 seconds.",
+    blendTitle: "No",
+    blend: "No additional blending is needed after it has been tapped into place.",
     overlay: overlay.centerFace
   },
   {
@@ -297,25 +303,26 @@ const legacyWeddingSteps = [
     title: "Build an even skin tint",
     instruction: "Dot the skin tint across the face. Spread it from the center outward, keeping the layer thinner around the hairline and jaw.",
     amount: "How much: one pump first; add only half a pump if more coverage is needed.",
-    product: "Skin tint — beige bottle in the product photo",
+    product: "JUNG SAEM MOOL Essential Skin Nuder Cushion",
+    productPhoto: productImages.skinTint,
     productImage: paths.products,
     tool: "Morphe M104 foundation brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — damp beauty blender",
+    blendTitle: "Yes: damp beauty blender",
     blend: "Blend with the M104, then bounce a damp beauty blender over the whole face to remove streaks.",
     overlay: overlay.fullFace
   },
   {
     category: "Conceal",
     title: "Brighten and perfect",
-    instruction: "Add Tower 28 concealer beneath the eyes and on any spot that still shows through the tint. Keep the dots small.",
+    instruction: "Add Tower 28 concealer beneath the eyes and on any spot that still shows through the tint. Keep the dots small. Leave stubborn spots alone for ten seconds before blending.",
     amount: "How much: two or three dots under each eye, plus only what is needed elsewhere.",
     product: "Tower 28 concealer",
     productImage: paths.products,
     tool: "Damp beauty blender",
     toolImage: paths.brushSet,
-    blendTitle: "Yes — beauty blender",
-    blend: "Bounce from the outer edge inward. Let stubborn spots sit for ten seconds before blending.",
+    blendTitle: "Yes: beauty blender",
+    blend: "Bounce from the outer edge inward.",
     overlay: overlay.underEyes
   },
   {
@@ -323,11 +330,11 @@ const legacyWeddingSteps = [
     title: "Shape the nose softly",
     instruction: "Draw two very thin contour lines down the sides of the nose and a tiny curve beneath the tip. Keep both lines close to the center.",
     amount: "How much: the lightest touch of the brown contour stick.",
-    product: "Contour product — brown stick in the product photo",
+    product: "Contour product, brown stick in the product photo",
     productImage: paths.products,
     tool: "Morphe M243 contour brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — contour brush, then blender",
+    blendTitle: "Yes: contour brush, then blender",
     blend: "Blend inward with the M243, then tap once over each side with the beauty blender.",
     overlay: overlay.nose
   },
@@ -336,25 +343,25 @@ const legacyWeddingSteps = [
     title: "Add the Rhode blush",
     instruction: "Place Rhode Tan Line on the upper outer cheeks, then bring the smallest leftover amount toward the apples for a warm wedding flush.",
     amount: "How much: one tap per cheek, then build slowly.",
-    product: "Rhode cheek color — Tan Line",
+    product: "Rhode cheek color, Tan Line",
     productImage: paths.productsBoxes,
     tool: "Morphe M105 blush brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — blush brush",
+    blendTitle: "Yes: blush brush",
     blend: "Tap upward toward the temples. Use a clean edge of the brush to soften the border.",
     overlay: overlay.cheeks
   },
   {
     category: "Set",
     title: "Lock in the base",
-    instruction: "Press Laura Mercier Translucent Loose Setting Powder beneath the eyes, around the nose, across the forehead, and lightly on the chin.",
+    instruction: "Press Laura Mercier Translucent Loose Setting Powder beneath the eyes, around the nose, across the forehead, and lightly on the chin. Leave it in place for ten seconds, then sweep away excess with the large blending brush.",
     amount: "How much: a thin veil; tap the excess from the puff first.",
     product: "Laura Mercier translucent setting powder",
     productImage: paths.productsBoxes,
     tool: "Powder puff",
     toolImage: paths.brushSet,
-    blendTitle: "Finish with the large Cala brush",
-    blend: "Press with the puff, wait ten seconds, then sweep away excess with the large blending brush.",
+    blendTitle: "Yes: large Cala brush",
+    blend: "Sweep away excess with the large blending brush.",
     overlay: overlay.powder
   },
   {
@@ -362,11 +369,12 @@ const legacyWeddingSteps = [
     title: "Lift and define the brows",
     instruction: "Brush the e.l.f. brow product upward at the front and outward through each tail. Keep the inner corners lighter than the ends.",
     amount: "How much: wipe the wand before applying.",
-    product: "e.l.f. brow product",
+    product: "e.l.f. Clear Brow & Lash Mascara",
+    productPhoto: productImages.browGel,
     productImage: paths.products,
     tool: "Built-in brow brush",
     toolImage: paths.products,
-    blendTitle: "No extra blending",
+    blendTitle: "No",
     blend: "Comb through once with the clean side if any area looks too dark.",
     overlay: overlay.brows
   },
@@ -376,24 +384,26 @@ const legacyWeddingSteps = [
     instruction: "Apply Maybelline Sky High mascara from the roots of the upper lashes to the tips. Use the leftover product on the outer lower lashes.",
     amount: "How much: one full coat; add a second only to the outer upper lashes.",
     product: "Maybelline Sky High mascara",
+    productPhoto: productImages.mascara,
     productImage: paths.mascara,
     tool: "Mascara wand",
     toolImage: paths.mascara,
-    blendTitle: "No blending needed",
+    blendTitle: "No",
     blend: "Separate any clumps while the mascara is still wet.",
     overlay: overlay.lashes
   },
   {
     category: "Lips",
     title: "Add the rose lip",
-    instruction: "Apply the rose-toned lipstick from the black tube across the lips. Press the color in with a fingertip so it looks polished but not heavy.",
+    instruction: "Apply a rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
     amount: "How much: one even layer, blotted once.",
-    product: "Rose lipstick — black tube in the product photo",
+    product: "Estée Lauder rose lipstick",
+    productPhoto: productImages.lip,
     productImage: paths.products,
     tool: "Clean fingertip",
     toolImage: paths.products,
-    blendTitle: "Yes — fingertip",
-    blend: "Tap around the edges, blot once, and add a final touch only to the center.",
+    blendTitle: "Yes: fingertip",
+    blend: "Tap around the edges, blot once, and add one final touch of lipstick again only at the center of the lips.",
     overlay: overlay.lips
   },
   {
@@ -401,12 +411,12 @@ const legacyWeddingSteps = [
     title: "Place the Dior glow precisely",
     instruction: "Using a fingertip, tap Dior Forever Glow Maximizer directly under each brow, along the high points of both cheeks, down the bridge of the nose, and onto the tip of the nose.",
     amount: "How much: one tiny dot shared between both brows and cheeks, plus the smallest touch for the nose.",
-    product: "Dior Forever Glow Maximizer — 017 Nude",
+    product: "Dior Forever Glow Maximizer, 017 Nude",
     productPhoto: productImages.diorHighlight,
     productImage: paths.products,
     tool: "Ring finger",
     toolImage: paths.products,
-    blendTitle: "Yes — fingertip only",
+    blendTitle: "Yes: fingertip only",
     blend: "Tap each area until the edges disappear. Do not swipe, and do not bring the cheek highlight close to the center of the face.",
     overlay: overlay.weddingGlow
   }
@@ -424,36 +434,36 @@ const weddingSteps = [
     tool: "Clean hands",
     toolImage: paths.products,
     toolIcon: "👐",
-    blendTitle: "Yes — press with both hands",
-    blend: "Press until the surface feels hydrated but no longer wet.",
+    blendTitle: "No",
+    blend: "No blending is needed after application.",
     overlay: overlay.facePerimeter
   },
   {
     category: "Moisturize",
     title: "Apply face lotion, then wait",
-    instruction: "Smooth face lotion over the entire face, including the forehead, cheeks, nose, chin, and along the jaw. Keep it out of the eyes.",
+    instruction: "Smooth face lotion over the entire face, including the forehead, cheeks, nose, chin, and along the jaw. Keep it out of the eyes. Massage gently until even, then wait 2 full minutes before applying primer.",
     amount: "How much: about a pea-sized amount.",
     product: "Face lotion",
     productPhoto: "public/assets/products/generic-face-lotion.svg?v=2",
     productImage: paths.products,
     tool: "Clean fingertips",
     toolImage: paths.products,
-    blendTitle: "Wait 2 full minutes",
-    blend: "Massage gently until even, then leave the skin alone for two minutes before primer.",
+    blendTitle: "No",
+    blend: "No blending is needed after application.",
     overlay: overlay.facePerimeter
   },
   {
     category: "Prime",
     title: "Tap on e.l.f. primer, then wait",
-    instruction: "Apply a thin layer of e.l.f. Power Grip Primer only on the center of the forehead, down the nose, around both sides of the nose, beneath the eyes, and on the chin.",
+    instruction: "Apply a thin layer of e.l.f. Power Grip Primer only on the center of the forehead, down the nose, around both sides of the nose, beneath the eyes, and on the chin. Smooth it once, tap it in, then wait 2 full minutes before applying the skin tint.",
     amount: "How much: one small pump. A thin layer is enough.",
     product: "e.l.f. Power Grip Primer",
     productPhoto: productImages.primer,
     productImage: paths.products,
     tool: "Clean fingertips",
     toolImage: paths.products,
-    blendTitle: "Wait 2 full minutes",
-    blend: "Smooth once, then tap it in. Do not keep rubbing while it becomes tacky.",
+    blendTitle: "No",
+    blend: "No additional blending is needed after it has been tapped into place.",
     overlay: overlay.weddingPrimer
   },
   {
@@ -461,19 +471,19 @@ const weddingSteps = [
     title: "Blend a thin layer of skin tint",
     instruction: "Dot skin tint across the forehead, both cheeks, the nose, and chin. Blend from the center outward and keep the layer thin at the hairline and jaw.",
     amount: "How much: one pump for the full face; add only where more coverage is needed.",
-    product: "JUNG SAEM MOOL PDRN Serum Skin Tint",
+    product: "JUNG SAEM MOOL Essential Skin Nuder Cushion",
     productPhoto: productImages.skinTint,
     productImage: paths.products,
     tool: "Morphe M104 foundation brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — brush, then beauty blender",
+    blendTitle: "Yes: brush, then beauty blender",
     blend: "Spread with the M104, then bounce a damp beauty blender over the whole face to remove streaks.",
     overlay: overlay.facePerimeter
   },
   {
     category: "Conceal",
     title: "Place concealer below the eyes and on corrections",
-    instruction: "Place three tiny dots below each eye, leaving a small gap beneath the lower lash line. Add a tiny amount through the T-zone — the center of the forehead and down the nose — and on the chin. Add one tiny dot only to any other spot that needs correcting.",
+    instruction: "Place three tiny dots below each eye, leaving a small gap beneath the lower lash line. Add a tiny amount through the T-zone: the center of the forehead and down the nose, and on the chin. Add one tiny dot only to any other spot that needs correcting.",
     amount: "How much: three dots per eye and one tiny dot per correction area.",
     product: "Tower 28 Swipe Serum Concealer",
     productPhoto: productImages.concealer,
@@ -481,7 +491,7 @@ const weddingSteps = [
     tool: "Applicator, then damp beauty blender",
     toolImage: paths.brushSet,
     toolIcon: "💧",
-    blendTitle: "Blend upward with a damp beauty blender",
+    blendTitle: "Yes: damp beauty blender",
     blend: "Bounce each dot upward toward the eye, then tap out the T-zone and chin. Never swipe, and do not place fresh concealer directly against the lower lash line.",
     overlay: overlay.weddingConcealer
   },
@@ -496,7 +506,7 @@ const weddingSteps = [
     tool: "Damp beauty blender, then powder puff",
     toolImage: paths.brushSet,
     toolIcon: "◯",
-    blendTitle: "Yes — blender first, puff second",
+    blendTitle: "Yes: blender first, puff second",
     blend: "Use the blender until concealer is smooth. With the puff, press and lift; never drag powder across the skin.",
     overlay: overlay.weddingPowder
   },
@@ -504,13 +514,13 @@ const weddingSteps = [
     category: "Contour",
     title: "Map the cheekbones, jaw, and button nose",
     instruction: "Draw contour under each cheekbone and along the jaw. On the nose, draw two thin lines that connect upward toward the inner brows, one line across the nose, and one short line underneath the tip.",
-    amount: "How much: one thin pass for every line — do not build yet.",
+    amount: "How much: one thin pass for every line, do not build yet.",
     product: "Dior Forever Skin Contour Stick",
     productPhoto: productImages.contour,
     productImage: paths.products,
     tool: "Morphe M243 contour brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — M243, small Cala brush, then blender",
+    blendTitle: "Yes: M243, small Cala brush, then blender",
     blend: "Blend the cheek and jaw lines with the Morphe M243. Use the smaller Cala contour brush only on the nose, following the marks. Finish by bouncing a beauty blender over every edge.",
     overlay: overlay.weddingContour
   },
@@ -519,12 +529,12 @@ const weddingSteps = [
     title: "Build Rhode blush from the hand",
     instruction: "Swipe Rhode blush across the back of your hand. Load the blush brush there, then tap onto the apples of the cheeks and blend upward along the cheekbones.",
     amount: "How much: start with one swipe shared between both cheeks.",
-    product: "Rhode Pocket Blush — Tan Line",
+    product: "Rhode Pocket Blush, Tan Line",
     productPhoto: productImages.rhodeBlush,
     productImage: paths.productsBoxes,
     tool: "Morphe M105 blush brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — focus on the apples, then lift",
+    blendTitle: "Yes: focus on the apples, then lift",
     blend: "Use gentle tapping on the roundest part of each cheek, then sweep the leftover color upward along the cheekbone.",
     overlay: overlay.weddingBlush
   },
@@ -533,12 +543,12 @@ const weddingSteps = [
     title: "Warm the temples and forehead",
     instruction: "Apply Rhode bronzer at both temples and in a soft band across the very top of the forehead, close to the hairline.",
     amount: "How much: one light layer; keep the center of the forehead sheer.",
-    product: "Rhode Pocket Bronze — Bake",
+    product: "Rhode Pocket Bronze, Bake",
     productPhoto: productImages.rhodeBronzer,
     productImage: paths.products,
     tool: "Large Cala bronzer brush",
     toolImage: paths.brushSet,
-    blendTitle: "Yes — large bronzer brush",
+    blendTitle: "Yes: large bronzer brush",
     blend: "Buff in small circles at the temples and sweep across the hairline until there is no visible edge.",
     overlay: overlay.bronzer
   },
@@ -547,12 +557,12 @@ const weddingSteps = [
     title: "Set the blush very lightly",
     instruction: "Place the ILIA powder blush directly over the Rhode blush that is already on the cheeks. Keep this layer very light.",
     amount: "How much: touch the brush to the powder once, then tap off nearly all of it.",
-    product: "ILIA Soft Focus Blurring Blush — Glimpse",
+    product: "ILIA Soft Focus Blurring Blush, Glimpse",
     productPhoto: productImages.iliaBlush,
     productImage: paths.products,
     tool: "Morphe M105 blush brush",
     toolImage: paths.morpheBrushes,
-    blendTitle: "Yes — one soft veil",
+    blendTitle: "Yes: one soft veil",
     blend: "Tap once over each cheek and stop. Do not pull this layer closer to the nose.",
     overlay: overlay.powderBlush
   },
@@ -561,19 +571,19 @@ const weddingSteps = [
     title: "Tap Dior highlight onto the exact high points",
     instruction: "With a fingertip, tap Dior Forever Glow Maximizer directly under each brow, on the high points of both cheeks, down the bridge of the nose, and on the tip of the nose.",
     amount: "How much: one tiny dot shared between both brows and cheeks, plus the smallest touch for the nose.",
-    product: "Dior Forever Glow Maximizer — 017 Nude",
+    product: "Dior Forever Glow Maximizer, 017 Nude",
     productPhoto: productImages.diorHighlight,
     productImage: paths.products,
     tool: "Ring finger",
     toolImage: paths.products,
-    blendTitle: "Yes — fingertip only",
+    blendTitle: "Yes: fingertip only",
     blend: "Tap until every edge disappears. Do not swipe and do not bring cheek highlight toward the center of the face.",
     overlay: overlay.weddingGlow
   },
   {
     category: "Set",
     title: "Mist the whole face",
-    instruction: "Shake the e.l.f. setting spray. Close the eyes and mist evenly over the entire face from about six inches away.",
+    instruction: "Shake the e.l.f. setting spray. Close the eyes and mist evenly over the entire face from about six inches away. Let the mist air-dry completely without touching the face.",
     amount: "How much: three to four light sprays in an X and T pattern.",
     product: "e.l.f. Power Grip Dewy Setting Spray",
     productPhoto: productImages.settingSpray,
@@ -581,8 +591,8 @@ const weddingSteps = [
     tool: "Built-in spray nozzle",
     toolImage: paths.products,
     toolIcon: "💦",
-    blendTitle: "No touching afterward",
-    blend: "Let the mist air-dry completely. Do not press a sponge into the face while it is wet.",
+    blendTitle: "No",
+    blend: "No blending is needed after spraying.",
     overlay: overlay.settingSpray
   },
   {
@@ -595,7 +605,7 @@ const weddingSteps = [
     productImage: paths.products,
     tool: "Built-in brow spoolie",
     toolImage: paths.products,
-    blendTitle: "Shape while the gel is wet",
+    blendTitle: "Yes: shape while the gel is wet",
     blend: "Use the clean side of the spoolie to separate any hairs that clump together.",
     overlay: overlay.brows
   },
@@ -603,43 +613,42 @@ const weddingSteps = [
     category: "Lashes",
     title: "Curl the lashes",
     instruction: "Open the lash curler, place the upper lashes gently inside at the roots, and squeeze softly. Repeat once at the middle of the lashes.",
-    amount: "How much: two gentle squeezes per eye — never pull.",
+    amount: "How much: two gentle squeezes per eye, never pull.",
     product: "Eyelash curler",
     productPhoto: productImages.lashCurler,
     productImage: paths.mascara,
     tool: "Eyelash curler",
-    toolImage: paths.mascara,
-    toolIcon: "⌒",
-    blendTitle: "No blending needed",
+    toolImage: productImages.lashCurler,
+    blendTitle: "No",
     blend: "Curl before mascara only. Release the curler fully before moving it away from the eye.",
     overlay: overlay.lashCurl
   },
   {
     category: "Mascara",
     title: "Apply mascara",
-    instruction: "Place the Maybelline Sky High wand at the roots of the upper lashes. Wiggle once, then pull upward through the tips.",
+    instruction: "Place the Maybelline Sky High wand at the roots of the upper lashes. Wiggle once, then pull upward through the tips. Separate any clumps while the mascara is still wet, then let the first eye dry before looking downward.",
     amount: "How much: one even coat; add a second coat only to the outer upper lashes.",
     product: "Maybelline Lash Sensational Sky High Mascara",
     productPhoto: productImages.mascara,
     productImage: paths.mascara,
     tool: "Mascara wand",
     toolImage: paths.mascara,
-    blendTitle: "Separate while still wet",
-    blend: "Use the tip of the wand to separate clumps. Let the first eye dry before looking downward.",
+    blendTitle: "No",
+    blend: "No blending is needed after application.",
     overlay: overlay.lashes
   },
   {
     category: "Lips",
     title: "Finish with the rose lip",
-    instruction: "Apply the rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
+    instruction: "Apply a rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
     amount: "How much: one even layer, then blot once.",
-    product: "Rose-toned lipstick",
+    product: "Estée Lauder rose lipstick",
     productPhoto: productImages.lip,
     productImage: paths.products,
     tool: "Clean fingertip",
     toolImage: paths.products,
-    blendTitle: "Yes — fingertip",
-    blend: "Tap around the edges, blot once, and add one final touch only at the center of the lips.",
+    blendTitle: "Yes: fingertip",
+    blend: "Tap around the edges, blot once, and add one final touch of lipstick again only at the center of the lips.",
     overlay: overlay.lips
   }
 ];
@@ -657,7 +666,7 @@ const tutorials = {
     steps: everydaySteps,
     cover: "public/assets/covers/everyday-wear.png",
     finishTitle: "Easy, polished, and still completely natural.",
-    finishDescription: "A sheer skin tint, soft Rhode blush, subtle nose contour, and a light rose lip — nothing extra."
+    finishDescription: "A sheer skin tint, soft Rhode blush, subtle nose contour, and a light rose lip, nothing extra."
   },
   wedding: {
     name: "Indian Wedding",
@@ -683,17 +692,19 @@ function productDisplay(step) {
   if (step.productIcon) return { icon: step.productIcon };
   if (step.productPhoto) return { source: step.productPhoto, fit: "contain" };
   const name = step.product.toLowerCase();
-  if (name.includes("glazing milk")) return { source: paths.products, focus: productCrops.glazingMilk };
+  if (name.includes("glazing milk")) return { source: productImages.glazingMilk, fit: "contain" };
   if (name.includes("power grip")) return { source: paths.products, focus: productCrops.primer };
   if (name.includes("tower 28")) return { source: paths.products, focus: productCrops.concealer };
   if (name.includes("rhode cheek")) return { source: paths.products, focus: productCrops.blush };
   if (name.includes("laura mercier")) return { source: paths.productsBoxes, focus: productCrops.powder };
-  if (name.includes("brow")) return { source: paths.products, focus: productCrops.brow };
-  if (name.includes("mascara")) return { source: paths.mascara, focus: productCrops.mascara };
+  if (name.includes("brow")) return { source: productImages.browGel, fit: "contain" };
+  if (name.includes("mascara")) return { source: productImages.mascara, fit: "contain" };
   if (name.includes("dior")) return { source: paths.products, focus: productCrops.highlighter };
-  if (name.includes("skin tint")) return { source: paths.products, focus: productCrops.skinTint };
+  if (name.includes("jung saem mool") || name.includes("skin tint") || name.includes("skin nuder")) return { source: productImages.skinTint, fit: "contain" };
   if (name.includes("contour")) return { source: paths.products, focus: productCrops.contour };
-  if (name.includes("lipstick")) return { source: paths.products, focus: productCrops.lip };
+  if (name.includes("ilia")) return { source: productImages.iliaBlush, fit: "contain" };
+  if (name.includes("eyelash curler")) return { source: productImages.lashCurler, fit: "contain" };
+  if (name.includes("lipstick")) return { source: productImages.lip, fit: "contain" };
   return { source: step.productImage, focus: null };
 }
 
@@ -706,8 +717,9 @@ function toolDisplay(step) {
   if (name.includes("powder puff")) return { icon: "◯" };
   if (name.includes("beauty blender")) return { icon: "💧" };
   if (name.includes("fingertip") || name.includes("finger")) return { icon: "☝️" };
-  if (name.includes("brow brush")) return { source: paths.products, focus: productCrops.brow };
-  if (name.includes("mascara wand")) return { source: paths.mascara, focus: productCrops.mascara };
+  if (name.includes("brow brush") || name.includes("brow spoolie")) return { source: productImages.browGel, fit: "contain" };
+  if (name.includes("mascara wand")) return { source: productImages.mascara, fit: "contain" };
+  if (name.includes("eyelash curler")) return { source: productImages.lashCurler, fit: "contain" };
   if (name.includes("cala")) return { source: paths.brushSet, focus: brushCrops.calaLarge };
   return { source: step.toolImage, focus: null };
 }
