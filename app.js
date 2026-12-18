@@ -17,7 +17,8 @@ const overlay = {
   lashes: `<path d="M2020 2240 Q2320 2050 2640 2220 M3090 2210 Q3420 2030 3740 2220" fill="none" stroke="#782f4a" stroke-width="42" stroke-linecap="round"/><path d="M2090 2180 l-45 -120 M2200 2135 l-25 -135 M2320 2115 l10 -140 M2450 2140 l40 -125 M3655 2160 l45 -120 M3540 2120 l25 -135 M3415 2100 l-5 -140 M3280 2130 l-35 -125" stroke="#782f4a" stroke-width="24" stroke-linecap="round"/>`,
   glow: `<path d="M1920 2640 Q2140 2440 2440 2510 M3310 2510 Q3590 2440 3790 2640" fill="none" stroke="#d99c43" stroke-width="78" stroke-linecap="round" opacity=".72"/><circle cx="2840" cy="2480" r="90" fill="#f1c77d" fill-opacity=".55" stroke="#a66b1f" stroke-width="25"/>`,
   lips: `<path d="M2520 3160 Q2830 2990 3170 3160 Q2870 3430 2520 3160Z" fill="#a84b64" fill-opacity=".62" stroke="#782f4a" stroke-width="32"/><path d="M2550 3160 Q2830 3240 3140 3160" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="24"/>`,
-  nose: `<path d="M2725 2310 Q2675 2670 2670 2880 M2960 2310 Q3010 2670 3015 2880" fill="none" stroke="#8a593f" stroke-width="72" stroke-linecap="round" opacity=".72"/><path d="M2670 2880 Q2840 2980 3015 2880" fill="none" stroke="#8a593f" stroke-width="48" stroke-linecap="round" opacity=".7"/><path d="M2840 2370 L2840 2820" stroke="#f7d8c9" stroke-width="34" stroke-linecap="round" opacity=".9"/>`
+  nose: `<path d="M2725 2310 Q2675 2670 2670 2880 M2960 2310 Q3010 2670 3015 2880" fill="none" stroke="#8a593f" stroke-width="72" stroke-linecap="round" opacity=".72"/><path d="M2670 2880 Q2840 2980 3015 2880" fill="none" stroke="#8a593f" stroke-width="48" stroke-linecap="round" opacity=".7"/><path d="M2840 2370 L2840 2820" stroke="#f7d8c9" stroke-width="34" stroke-linecap="round" opacity=".9"/>`,
+  weddingGlow: `<path d="M2070 2110 Q2330 1970 2590 2080 M3130 2070 Q3410 1935 3690 2090" fill="none" stroke="#f2c56f" stroke-width="72" stroke-linecap="round" opacity=".8"/><path d="M1940 2610 Q2170 2430 2450 2510 M3290 2510 Q3570 2430 3780 2610" fill="none" stroke="#f2c56f" stroke-width="86" stroke-linecap="round" opacity=".8"/><path d="M2840 2280 L2840 2800" stroke="#f2c56f" stroke-width="58" stroke-linecap="round" opacity=".82"/><circle cx="2840" cy="2900" r="105" fill="#f2c56f" fill-opacity=".75" stroke="#a66b1f" stroke-width="24"/>`
 };
 
 const atHomeSteps = [
@@ -195,6 +196,152 @@ const everydaySteps = [
   }
 ];
 
+const weddingSteps = [
+  {
+    category: "Prep",
+    title: "Press in the glazing milk",
+    instruction: "Press Rhode Glazing Milk over the whole face with clean hands. Concentrate on the cheeks and forehead so the skin looks comfortable and hydrated.",
+    amount: "How much: one small splash for the whole face.",
+    product: "Rhode Glazing Milk",
+    productImage: paths.productsBoxes,
+    tool: "Clean fingertips",
+    toolImage: paths.products,
+    blendTitle: "Yes — press with your hands",
+    blend: "Pat until the surface no longer feels wet, then wait about 30 seconds.",
+    overlay: overlay.fullFace
+  },
+  {
+    category: "Prime",
+    title: "Help the full look last",
+    instruction: "Smooth a thin layer of e.l.f. Power Grip Primer over the center of the face, beside the nose, and across the chin. Avoid the eyelids.",
+    amount: "How much: one small pump.",
+    product: "e.l.f. Power Grip Primer",
+    productImage: paths.products,
+    tool: "Clean fingertips",
+    toolImage: paths.products,
+    blendTitle: "Yes — smooth, then tap",
+    blend: "Tap the final layer into place and let it sit for 30 seconds.",
+    overlay: overlay.centerFace
+  },
+  {
+    category: "Base",
+    title: "Build an even skin tint",
+    instruction: "Dot the skin tint across the face. Spread it from the center outward, keeping the layer thinner around the hairline and jaw.",
+    amount: "How much: one pump first; add only half a pump if more coverage is needed.",
+    product: "Skin tint — beige bottle in the product photo",
+    productImage: paths.products,
+    tool: "Morphe M104 foundation brush",
+    toolImage: paths.morpheBrushes,
+    blendTitle: "Yes — damp beauty blender",
+    blend: "Blend with the M104, then bounce a damp beauty blender over the whole face to remove streaks.",
+    overlay: overlay.fullFace
+  },
+  {
+    category: "Conceal",
+    title: "Brighten and perfect",
+    instruction: "Add Tower 28 concealer beneath the eyes and on any spot that still shows through the tint. Keep the dots small.",
+    amount: "How much: two or three dots under each eye, plus only what is needed elsewhere.",
+    product: "Tower 28 concealer",
+    productImage: paths.products,
+    tool: "Damp beauty blender",
+    toolImage: paths.brushSet,
+    blendTitle: "Yes — beauty blender",
+    blend: "Bounce from the outer edge inward. Let stubborn spots sit for ten seconds before blending.",
+    overlay: overlay.underEyes
+  },
+  {
+    category: "Contour",
+    title: "Shape the nose softly",
+    instruction: "Draw two very thin contour lines down the sides of the nose and a tiny curve beneath the tip. Keep both lines close to the center.",
+    amount: "How much: the lightest touch of the brown contour stick.",
+    product: "Contour product — brown stick in the product photo",
+    productImage: paths.products,
+    tool: "Morphe M243 contour brush",
+    toolImage: paths.morpheBrushes,
+    blendTitle: "Yes — contour brush, then blender",
+    blend: "Blend inward with the M243, then tap once over each side with the beauty blender.",
+    overlay: overlay.nose
+  },
+  {
+    category: "Cheeks",
+    title: "Add the Rhode blush",
+    instruction: "Place Rhode Tan Line on the upper outer cheeks, then bring the smallest leftover amount toward the apples for a warm wedding flush.",
+    amount: "How much: one tap per cheek, then build slowly.",
+    product: "Rhode cheek color — Tan Line",
+    productImage: paths.productsBoxes,
+    tool: "Morphe M105 blush brush",
+    toolImage: paths.morpheBrushes,
+    blendTitle: "Yes — blush brush",
+    blend: "Tap upward toward the temples. Use a clean edge of the brush to soften the border.",
+    overlay: overlay.cheeks
+  },
+  {
+    category: "Set",
+    title: "Lock in the base",
+    instruction: "Press Laura Mercier Translucent Loose Setting Powder beneath the eyes, around the nose, across the forehead, and lightly on the chin.",
+    amount: "How much: a thin veil; tap the excess from the puff first.",
+    product: "Laura Mercier translucent setting powder",
+    productImage: paths.productsBoxes,
+    tool: "Powder puff",
+    toolImage: paths.brushSet,
+    blendTitle: "Finish with the large Cala brush",
+    blend: "Press with the puff, wait ten seconds, then sweep away excess with the large blending brush.",
+    overlay: overlay.powder
+  },
+  {
+    category: "Brows",
+    title: "Lift and define the brows",
+    instruction: "Brush the e.l.f. brow product upward at the front and outward through each tail. Keep the inner corners lighter than the ends.",
+    amount: "How much: wipe the wand before applying.",
+    product: "e.l.f. brow product",
+    productImage: paths.products,
+    tool: "Built-in brow brush",
+    toolImage: paths.products,
+    blendTitle: "No extra blending",
+    blend: "Comb through once with the clean side if any area looks too dark.",
+    overlay: overlay.brows
+  },
+  {
+    category: "Eyes",
+    title: "Open the eyes with mascara",
+    instruction: "Apply Maybelline Sky High mascara from the roots of the upper lashes to the tips. Use the leftover product on the outer lower lashes.",
+    amount: "How much: one full coat; add a second only to the outer upper lashes.",
+    product: "Maybelline Sky High mascara",
+    productImage: paths.mascara,
+    tool: "Mascara wand",
+    toolImage: paths.mascara,
+    blendTitle: "No blending needed",
+    blend: "Separate any clumps while the mascara is still wet.",
+    overlay: overlay.lashes
+  },
+  {
+    category: "Lips",
+    title: "Add the rose lip",
+    instruction: "Apply the rose-toned lipstick from the black tube across the lips. Press the color in with a fingertip so it looks polished but not heavy.",
+    amount: "How much: one even layer, blotted once.",
+    product: "Rose lipstick — black tube in the product photo",
+    productImage: paths.products,
+    tool: "Clean fingertip",
+    toolImage: paths.products,
+    blendTitle: "Yes — fingertip",
+    blend: "Tap around the edges, blot once, and add a final touch only to the center.",
+    overlay: overlay.lips
+  },
+  {
+    category: "Highlight",
+    title: "Place the Dior glow precisely",
+    instruction: "Using a fingertip, tap Dior Forever Glow Maximizer directly under each brow, along the high points of both cheeks, down the bridge of the nose, and onto the tip of the nose.",
+    amount: "How much: one tiny dot shared between both brows and cheeks, plus the smallest touch for the nose.",
+    product: "Dior Forever Glow Maximizer",
+    productImage: paths.products,
+    tool: "Ring finger",
+    toolImage: paths.products,
+    blendTitle: "Yes — fingertip only",
+    blend: "Tap each area until the edges disappear. Do not swipe, and do not bring the cheek highlight close to the center of the face.",
+    overlay: overlay.weddingGlow
+  }
+];
+
 const tutorials = {
   atHome: {
     name: "At-Home Get-Together",
@@ -209,6 +356,13 @@ const tutorials = {
     cover: "public/assets/covers/everyday-wear.png",
     finishTitle: "Easy, polished, and still completely natural.",
     finishDescription: "A sheer skin tint, soft Rhode blush, subtle nose contour, and a light rose lip — nothing extra."
+  },
+  wedding: {
+    name: "Indian Wedding",
+    steps: weddingSteps,
+    cover: "public/assets/covers/indian-wedding.jpg",
+    finishTitle: "Polished, luminous, and wedding ready.",
+    finishDescription: "The complete routine gives the base staying power, softly defines the features, and places the Dior glow exactly on the brows, cheeks, and nose."
   }
 };
 
@@ -257,6 +411,7 @@ function startTutorial(key = activeTutorialKey) {
 
 $("startTutorial").addEventListener("click", () => startTutorial("atHome"));
 $("startEverydayTutorial").addEventListener("click", () => startTutorial("everyday"));
+$("startWeddingTutorial").addEventListener("click", () => startTutorial("wedding"));
 $("restartTutorial").addEventListener("click", () => startTutorial(activeTutorialKey));
 $("finishRestart").addEventListener("click", () => startTutorial(activeTutorialKey));
 $("previousStep").addEventListener("click", () => {
