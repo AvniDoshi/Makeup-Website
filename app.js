@@ -246,7 +246,8 @@ const everydaySteps = [
     title: "Add a little nose contour",
     instruction: "Place two very thin contour lines down the sides of the nose, beginning below the inner brows. Add the smallest curved line beneath the tip.",
     amount: "How much: barely touch the product before applying, this should look like a soft shadow.",
-    product: "Contour product, brown stick in the product photo",
+    product: "Dior Forever Skin Contour Stick",
+    productPhoto: productImages.contour,
     productImage: paths.products,
     tool: "Morphe M243 contour brush",
     toolImage: paths.morpheBrushes,
@@ -330,7 +331,8 @@ const legacyWeddingSteps = [
     title: "Shape the nose softly",
     instruction: "Draw two very thin contour lines down the sides of the nose and a tiny curve beneath the tip. Keep both lines close to the center.",
     amount: "How much: the lightest touch of the brown contour stick.",
-    product: "Contour product, brown stick in the product photo",
+    product: "Dior Forever Skin Contour Stick",
+    productPhoto: productImages.contour,
     productImage: paths.products,
     tool: "Morphe M243 contour brush",
     toolImage: paths.morpheBrushes,
@@ -697,7 +699,7 @@ function productDisplay(step) {
   if (name.includes("tower 28")) return { source: paths.products, focus: productCrops.concealer };
   if (name.includes("rhode cheek")) return { source: paths.products, focus: productCrops.blush };
   if (name.includes("laura mercier")) return { source: paths.productsBoxes, focus: productCrops.powder };
-  if (name.includes("brow")) return { source: productImages.browGel, fit: "contain" };
+  if (name.includes("brow") && !name.includes("brown")) return { source: productImages.browGel, fit: "contain" };
   if (name.includes("mascara")) return { source: productImages.mascara, fit: "contain" };
   if (name.includes("dior")) return { source: paths.products, focus: productCrops.highlighter };
   if (name.includes("jung saem mool") || name.includes("skin tint") || name.includes("skin nuder")) return { source: productImages.skinTint, fit: "contain" };
