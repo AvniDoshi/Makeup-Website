@@ -736,8 +736,8 @@ function faceGuideForStep(step) {
   if (description.includes("powder blush") || description.includes("soft focus blurring blush")) return faceGuides.powderBlush;
   if (description.includes("setting spray") || description.includes("glazing milk") || description.includes("lotion") || description.includes("skin tint")) return faceGuides.wholeFace;
   if (description.includes("primer")) return faceGuides.primer;
-  if (description.includes("conceal")) return faceGuides.concealer;
   if (description.includes("setting powder") || description.includes("press in powder")) return faceGuides.settingPowder;
+  if (description.includes("conceal")) return faceGuides.concealer;
   if (description.includes("contour")) return faceGuides.contour;
   if (description.includes("bronzer")) return faceGuides.bronzer;
   if (description.includes("blush")) return faceGuides.blush;
