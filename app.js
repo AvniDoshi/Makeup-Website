@@ -43,8 +43,8 @@ const productCrops = {
 
 const brushCrops = {
   blush: { x: 26, y: 52, zoom: 2.5 },
-  foundation: { x: 50, y: 53, zoom: 4.7 },
-  contour: { x: 73, y: 53, zoom: 4.7 },
+  foundation: { x: 50, y: 42, zoom: 4.7 },
+  contour: { x: 73, y: 42, zoom: 4.7 },
   calaLarge: { x: 12, y: 45, zoom: 3.2 }
 };
 
