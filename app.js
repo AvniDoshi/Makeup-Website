@@ -12,7 +12,7 @@ const productImages = {
   glazingMilk: "https://www.rhodeskin.com/cdn/shop/files/glazing-milk-standing_2480x.jpg?v=1701462677",
   faceLotion: "https://www.rhodeskin.com/cdn/shop/products/brc-2000x2000_1_480x480.png?v=1677822162",
   primer: "https://cdn.shopify.com/s/files/1/0661/2251/4520/files/82846_Closed_R_da7b8ca9-2bd8-4a61-b51c-fb11dc511da5.png?v=1778006929",
-  skinTint: "https://www.sephora.com/productimages/sku/s2333607-main-zoom.jpg",
+  skinTint: "https://auviraskincare.com/cdn/shop/files/jung-saem-mool-front-packaging_1000x.jpg?v=1782840353",
   concealer: "https://www.tower28beauty.com/cdn/shop/files/Swipe_20Serum_20Concealer_20_E2_80_94_C2_A001_3100a3f8-0eff-4bdf-811d-4d351c67fd02.webp?v=1762199919",
   settingPowder: "https://www.sephora.com/productimages/sku/s870618-main-zoom.jpg",
   contour: "https://www.sephora.com/productimages/sku/s1925874-main-zoom.jpg",
@@ -61,6 +61,7 @@ const overlay = {
   nose: `<path d="M2725 1710 Q2675 2070 2670 2280 M2960 1710 Q3010 2070 3015 2280" fill="none" stroke="#8a593f" stroke-width="72" stroke-linecap="round" opacity=".68"/><path d="M2670 2280 Q2840 2380 3015 2280" fill="none" stroke="#8a593f" stroke-width="48" stroke-linecap="round" opacity=".66"/><path d="M2840 1770 L2840 2220" stroke="#f7d8c9" stroke-width="34" stroke-linecap="round" opacity=".9"/>`,
   weddingGlow: `<path d="M2070 1510 Q2330 1370 2590 1480 M3130 1470 Q3410 1335 3690 1490" fill="none" stroke="#f2c56f" stroke-width="72" stroke-linecap="round" opacity=".8"/><path d="M1940 2010 Q2170 1830 2450 1910 M3290 1910 Q3570 1830 3780 2010" fill="none" stroke="#f2c56f" stroke-width="86" stroke-linecap="round" opacity=".8"/><path d="M2840 1680 L2840 2200" stroke="#f2c56f" stroke-width="58" stroke-linecap="round" opacity=".82"/><circle cx="2840" cy="2300" r="105" fill="#f2c56f" fill-opacity=".75" stroke="#a66b1f" stroke-width="24"/>`,
   facePerimeter: `<path d="M2840 820 C2260 800 1910 1160 1820 1690 C1730 2240 1940 2780 2390 3090 C2650 3270 3030 3270 3290 3090 C3740 2780 3950 2240 3860 1690 C3770 1160 3420 800 2840 820Z" fill="#d9758f" fill-opacity=".16" stroke="#782f4a" stroke-width="34" stroke-dasharray="72 42"/>`,
+  weddingPrimer: `<g fill="#d9758f" fill-opacity=".34" stroke="#782f4a" stroke-width="30" stroke-dasharray="52 30"><ellipse cx="2840" cy="1220" rx="250" ry="165"/><path d="M2060 1825 Q2310 1970 2560 1830 Q2310 2110 2060 1825Z"/><path d="M3120 1830 Q3370 1970 3620 1825 Q3370 2110 3120 1830Z"/><ellipse cx="2840" cy="2070" rx="175" ry="390"/><ellipse cx="2575" cy="2210" rx="145" ry="205" transform="rotate(-10 2575 2210)"/><ellipse cx="3105" cy="2210" rx="145" ry="205" transform="rotate(10 3105 2210)"/><ellipse cx="2840" cy="2820" rx="290" ry="180"/></g>`,
   weddingConcealer: `<g fill="#ef9bad" stroke="#782f4a" stroke-width="24"><circle cx="2110" cy="1960" r="72"/><circle cx="2310" cy="1915" r="72"/><circle cx="2510" cy="1960" r="72"/><circle cx="3170" cy="1960" r="72"/><circle cx="3370" cy="1915" r="72"/><circle cx="3570" cy="1960" r="72"/><circle cx="2840" cy="1260" r="78"/><circle cx="2840" cy="2070" r="72"/><circle cx="2840" cy="2810" r="78"/><circle cx="2460" cy="2310" r="58"/><circle cx="3290" cy="2290" r="58"/></g><path d="M2040 2070 Q2320 1840 2590 2020 M3100 2020 Q3380 1840 3650 2070" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round"/>`,
   weddingPowder: `<path d="M2020 1860 Q2310 2110 2610 1870 M3070 1870 Q3370 2110 3670 1860" fill="none" stroke="#e9c9af" stroke-width="118" stroke-linecap="round" opacity=".72"/><path d="M2580 1160 Q2840 1050 3100 1160 L3030 1510 L2950 2310 Q2840 2400 2730 2310 L2650 1510Z" fill="#e9c9af" fill-opacity=".28" stroke="#9b6b4f" stroke-width="28" stroke-dasharray="55 36"/><ellipse cx="2840" cy="2780" rx="320" ry="170" fill="#e9c9af" fill-opacity=".34" stroke="#9b6b4f" stroke-width="28" stroke-dasharray="55 36"/>`,
   weddingContour: `<path d="M1900 2330 Q2200 2180 2520 2140 M3780 2330 Q3490 2180 3180 2140 M1980 2700 Q2210 2980 2520 3070 M3700 2700 Q3470 2980 3160 3070" fill="none" stroke="#7a4938" stroke-width="92" stroke-linecap="round" opacity=".75"/><path d="M2590 1450 Q2730 1570 2735 2200 M3090 1450 Q2950 1570 2945 2200 M2720 2230 Q2840 2280 2960 2230 M2740 2360 Q2840 2400 2940 2360" fill="none" stroke="#7a4938" stroke-width="64" stroke-linecap="round" opacity=".82"/>`,
@@ -425,7 +426,7 @@ const weddingSteps = [
   {
     category: "Prime",
     title: "Tap on e.l.f. primer, then wait",
-    instruction: "Apply a thin layer of e.l.f. Power Grip Primer across the face, focusing beside the nose, through the center of the face, and anywhere makeup tends to fade.",
+    instruction: "Apply a thin layer of e.l.f. Power Grip Primer only on the center of the forehead, down the nose, around both sides of the nose, beneath the eyes, and on the chin.",
     amount: "How much: one small pump. A thin layer is enough.",
     product: "e.l.f. Power Grip Primer",
     productPhoto: productImages.primer,
@@ -434,14 +435,14 @@ const weddingSteps = [
     toolImage: paths.products,
     blendTitle: "Wait 2 full minutes",
     blend: "Smooth once, then tap it in. Do not keep rubbing while it becomes tacky.",
-    overlay: overlay.facePerimeter
+    overlay: overlay.weddingPrimer
   },
   {
     category: "Base",
     title: "Blend a thin layer of skin tint",
     instruction: "Dot skin tint across the forehead, both cheeks, the nose, and chin. Blend from the center outward and keep the layer thin at the hairline and jaw.",
     amount: "How much: one pump for the full face; add only where more coverage is needed.",
-    product: "Skin tint",
+    product: "JUNG SAEM MOOL PDRN Serum Skin Tint",
     productPhoto: productImages.skinTint,
     productImage: paths.products,
     tool: "Morphe M104 foundation brush",
