@@ -7,6 +7,22 @@ const paths = {
   face: "public/assets/source/face-and-brushes/IMG_0592.jpeg"
 };
 
+const faceGuides = {
+  wholeFace: "public/assets/face-guides/whole-face.png",
+  primer: "public/assets/face-guides/primer.png",
+  concealer: "public/assets/face-guides/concealer.png",
+  settingPowder: "public/assets/face-guides/setting-powder.png",
+  contour: "public/assets/face-guides/contour.png",
+  blush: "public/assets/face-guides/blush.png",
+  bronzer: "public/assets/face-guides/bronzer.png",
+  powderBlush: "public/assets/face-guides/powder-blush.png",
+  highlighter: "public/assets/face-guides/highlighter.png",
+  brows: "public/assets/face-guides/brows.png",
+  lashCurler: "public/assets/face-guides/lash-curler.png",
+  mascara: "public/assets/face-guides/mascara.png",
+  lips: "public/assets/face-guides/lips.png"
+};
+
 // Clean, individual product shots from the brands' online product pages.
 const productImages = {
   glazingMilk: "https://www.rhodeskin.com/cdn/shop/files/glazing-milk-standing_2480x.jpg?v=1701462677",
@@ -715,6 +731,24 @@ function setFocusedVisual(img, display, label) {
   box.style.backgroundPosition = display.focus ? `${display.focus.x}% ${display.focus.y}%` : "center";
 }
 
+function faceGuideForStep(step) {
+  const description = `${step.category} ${step.title} ${step.product}`.toLowerCase();
+  if (description.includes("powder blush") || description.includes("soft focus blurring blush")) return faceGuides.powderBlush;
+  if (description.includes("setting spray") || description.includes("glazing milk") || description.includes("lotion") || description.includes("skin tint")) return faceGuides.wholeFace;
+  if (description.includes("primer")) return faceGuides.primer;
+  if (description.includes("conceal")) return faceGuides.concealer;
+  if (description.includes("setting powder") || description.includes("press in powder")) return faceGuides.settingPowder;
+  if (description.includes("contour")) return faceGuides.contour;
+  if (description.includes("bronzer")) return faceGuides.bronzer;
+  if (description.includes("blush")) return faceGuides.blush;
+  if (description.includes("highlight") || description.includes("glow")) return faceGuides.highlighter;
+  if (description.includes("brow")) return faceGuides.brows;
+  if (description.includes("curler") || description.includes("curl lashes")) return faceGuides.lashCurler;
+  if (description.includes("mascara") || description.includes("lashes")) return faceGuides.mascara;
+  if (description.includes("lip")) return faceGuides.lips;
+  return faceGuides.wholeFace;
+}
+
 function renderStep() {
   const tutorial = tutorials[activeTutorialKey];
   const steps = tutorial.steps;
@@ -729,11 +763,16 @@ function renderStep() {
   setFocusedVisual($("toolImage"), toolDisplay(step), `Picture of ${step.tool}`);
   $("blendTitle").textContent = step.blendTitle;
   $("blendInstruction").textContent = step.blend;
-  $("faceOverlay").innerHTML = step.overlay;
+  $("faceGuideImage").src = faceGuideForStep(step);
+  $("faceGuideImage").alt = `Placement guide for ${step.title.toLowerCase()}`;
   $("stepCounter").textContent = `Step ${currentStep + 1} of ${steps.length}`;
   $("progressFill").style.width = `${((currentStep + 1) / steps.length) * 100}%`;
   $("previousStep").disabled = currentStep === 0;
-  $("nextStep").textContent = currentStep === steps.length - 1 ? "See finished look" : "Next step";
+  $("previousStep").setAttribute("aria-label", "Previous step");
+  $("previousStep").title = "Previous step";
+  const nextLabel = currentStep === steps.length - 1 ? "See finished look" : "Next step";
+  $("nextStep").setAttribute("aria-label", nextLabel);
+  $("nextStep").title = nextLabel;
   $("tutorialName").textContent = tutorial.name;
   document.title = `${step.title} · Mom's Makeup Guide`;
 }

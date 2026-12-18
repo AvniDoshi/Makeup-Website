@@ -91,12 +91,18 @@
         <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
 
         <div class="tutorial-layout" aria-live="polite">
-          <div class="face-panel">
-            <div class="face-map" id="faceMap">
-              <img src="public/assets/source/face-and-brushes/IMG_0592.jpeg" alt="Face showing where to place the product in this step" />
-              <svg id="faceOverlay" viewBox="0 0 5712 4284" role="img" aria-label="Colored guide marking where to apply this step"></svg>
-              <span class="placement-key"><i></i> Put product here</span>
+          <div class="face-navigation">
+            <button class="face-arrow" id="previousStep" type="button" aria-label="Previous step">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <div class="face-panel">
+              <div class="face-map" id="faceMap">
+                <img id="faceGuideImage" src="public/assets/face-guides/whole-face.png" alt="Face showing where to place the product in this step" />
+              </div>
             </div>
+            <button class="face-arrow" id="nextStep" type="button" aria-label="Next step">
+              <span aria-hidden="true">›</span>
+            </button>
           </div>
 
           <article class="step-panel">
@@ -122,10 +128,6 @@
               <div><span class="detail-label">Blend after?</span><strong id="blendTitle"></strong><p id="blendInstruction"></p></div>
             </section>
 
-            <div class="step-actions">
-              <button class="secondary-button" id="previousStep" type="button">Previous</button>
-              <button class="primary-button" id="nextStep" type="button">Next step</button>
-            </div>
           </article>
         </div>
       </section>
