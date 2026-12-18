@@ -413,8 +413,8 @@ const weddingSteps = [
     title: "Apply face lotion, then wait",
     instruction: "Smooth face lotion over the entire face, including the forehead, cheeks, nose, chin, and along the jaw. Keep it out of the eyes.",
     amount: "How much: about a pea-sized amount.",
-    product: "Face lotion / Rhode Barrier Restore Cream",
-    productPhoto: productImages.faceLotion,
+    product: "Face lotion",
+    productPhoto: "public/assets/products/generic-face-lotion.svg",
     productImage: paths.products,
     tool: "Clean fingertips",
     toolImage: paths.products,
@@ -660,6 +660,7 @@ function showView(view) {
 }
 
 function productDisplay(step) {
+  if (step.productIcon) return { icon: step.productIcon };
   if (step.productPhoto) return { source: step.productPhoto, fit: "contain" };
   const name = step.product.toLowerCase();
   if (name.includes("glazing milk")) return { source: paths.products, focus: productCrops.glazingMilk };
