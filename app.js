@@ -522,7 +522,7 @@ const weddingSteps = [
     product: "Laura Mercier Translucent Loose Setting Powder",
     productPhoto: productImages.settingPowder,
     productImage: paths.productsBoxes,
-    tool: "Damp beauty blender, then powder puff",
+    tool: "Damp beauty blender + powder puff",
     toolImage: paths.brushSet,
     blendTitle: "Yes: blender first, puff second",
     blend: "Use the blender until concealer is smooth. With the puff, press and lift; never drag powder across the skin.",
@@ -536,7 +536,7 @@ const weddingSteps = [
     product: "Dior Forever Skin Contour Stick",
     productPhoto: productImages.contour,
     productImage: paths.products,
-    tool: "Morphe M243 and small Cala nose contour brush",
+    tool: "Morphe M243 + small Cala nose contour brush",
     toolImage: paths.morpheBrushes,
     blendTitle: "Yes: M243, small Cala brush, then blender",
     blend: "Blend the cheek and jaw lines with the Morphe M243. Use the smaller Cala contour brush only on the nose, following the marks. Finish by bouncing a beauty blender over every edge.",
@@ -730,6 +730,12 @@ function toolDisplay(step) {
   if (step.toolPhoto) return { source: step.toolPhoto, fit: "contain" };
   if (step.toolIcon) return { icon: step.toolIcon };
   const name = step.tool.toLowerCase();
+  if (name.includes("m243") && name.includes("nose contour")) {
+    return {
+      sources: [brushImages.m243, brushImages.calaNoseContour],
+      labels: ["Morphe M243 brush", "Small Cala nose contour brush"]
+    };
+  }
   if (name.includes("m105")) return { source: brushImages.m105, fit: "contain" };
   if (name.includes("m104")) return { source: brushImages.m104, fit: "contain" };
   if (name.includes("m243")) return { source: brushImages.m243, fit: "contain" };
@@ -749,10 +755,15 @@ function toolDisplay(step) {
 
 function setFocusedVisual(img, display, label) {
   const box = img.parentElement;
+  const card = box.parentElement;
+  const existingSecondaryImage = box.querySelector(".secondary-tool-image");
   box.setAttribute("role", "img");
   box.setAttribute("aria-label", label);
   box.classList.toggle("is-icon", Boolean(display.icon));
+  box.classList.toggle("is-dual", Boolean(display.sources));
+  card.classList.toggle("has-dual-tool", Boolean(display.sources));
   box.dataset.icon = display.icon || "";
+  if (!display.sources && existingSecondaryImage) existingSecondaryImage.remove();
   if (display.icon) {
     box.style.backgroundImage = "none";
     box.style.backgroundRepeat = "no-repeat";
@@ -761,12 +772,20 @@ function setFocusedVisual(img, display, label) {
     return;
   }
   if (display.sources) {
+    let secondaryImage = existingSecondaryImage;
+    if (!secondaryImage) {
+      secondaryImage = document.createElement("img");
+      secondaryImage.className = "secondary-tool-image";
+      box.appendChild(secondaryImage);
+    }
     img.src = display.sources[0];
-    img.alt = label;
-    box.style.backgroundImage = display.sources.map((source) => `url("${source}")`).join(", ");
-    box.style.backgroundSize = "48% 88%, 48% 88%";
-    box.style.backgroundPosition = "left center, right center";
-    box.style.backgroundRepeat = "no-repeat, no-repeat";
+    img.alt = display.labels?.[0] || "Damp beauty blender";
+    secondaryImage.src = display.sources[1];
+    secondaryImage.alt = display.labels?.[1] || "Powder puff";
+    box.style.backgroundImage = "none";
+    box.style.backgroundSize = "auto";
+    box.style.backgroundPosition = "center";
+    box.style.backgroundRepeat = "no-repeat";
     return;
   }
   img.src = display.source;
