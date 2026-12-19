@@ -24,7 +24,9 @@ const faceGuides = {
   everydayConcealer: "public/assets/face-guides/everyday-concealer.png",
   everydayNoseContour: "public/assets/face-guides/everyday-nose-contour.png",
   homeTempleBronzer: "public/assets/face-guides/home-temple-bronzer.png",
-  homeHighlighter: "public/assets/face-guides/home-highlighter.png"
+  homeHighlighter: "public/assets/face-guides/home-highlighter.png",
+  dateNightBronzer: "public/assets/face-guides/date-night-bronzer.png",
+  dateNightHighlighter: "public/assets/face-guides/date-night-highlighter.png"
 };
 
 // Clean, individual product shots from the brands' online product pages.
@@ -790,6 +792,44 @@ const weddingSteps = [
   }
 ];
 
+const dateNightGirlsNightSteps = weddingSteps.map((step) => {
+  if (step.category === "Bronzer") {
+    return {
+      ...step,
+      title: "Warm the face and softly define the eyes",
+      instruction: "Apply Rhode bronzer at both temples and in a soft band across the top of the forehead. With the leftover product, sweep it across each eyelid and extend it diagonally outward toward the temple.",
+      amount: "How much: one light layer on the face, then use only what remains on the brush for the eyelids.",
+      blendTitle: "Yes: large bronzer brush",
+      blend: "Buff the temples and hairline first. On the eyes, use soft outward strokes and keep the edges diffused.",
+      faceGuide: faceGuides.dateNightBronzer,
+      overlay: overlay.bronzer
+    };
+  }
+  if (step.category === "Highlight") {
+    return {
+      ...step,
+      title: "Highlight the face and eyelids",
+      instruction: "Tap Dior Forever Glow Maximizer beneath each brow, on the high points of both cheeks, down the bridge and onto the tip of the nose, and lightly across each eyelid.",
+      amount: "How much: one tiny dot shared between both brows and cheeks, the smallest touch for the nose, and a trace across each eyelid.",
+      blendTitle: "Yes: fingertip only",
+      blend: "Tap until every edge disappears. Keep the eyelid layer sheer and do not bring the cheek highlight toward the center of the face.",
+      faceGuide: faceGuides.dateNightHighlighter,
+      overlay: overlay.weddingGlow
+    };
+  }
+  if (step.category === "Lips") {
+    return {
+      ...step,
+      title: "Finish with a bolder lip",
+      instruction: "Apply a slightly darker rose, berry, or plum lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
+      amount: "How much: one even layer, then blot once.",
+      product: "A darker rose, berry, or plum lipstick",
+      blend: "Tap around the edges, blot once, and add one final touch of lipstick only at the center of the lips."
+    };
+  }
+  return { ...step };
+});
+
 const tutorials = {
   atHome: {
     name: "At-Home Get-Together",
@@ -808,15 +848,77 @@ const tutorials = {
   wedding: {
     name: "Wedding",
     steps: weddingSteps,
-    cover: "public/assets/covers/indian-wedding.jpg",
+    cover: "public/assets/covers/wedding-antique-rose.png",
     finishTitle: "Polished, luminous, and wedding ready.",
     finishDescription: "The complete routine gives the base staying power, softly defines the features, and places the Dior glow exactly on the brows, cheeks, and nose."
+  },
+  dateNightGirlsNight: {
+    name: "Date Night / Girls Night",
+    steps: dateNightGirlsNightSteps,
+    cover: "public/assets/covers/night-out-champagne-shimmer.png",
+    finishTitle: "Warm, glowing, and ready for the night.",
+    finishDescription: "The complete look pairs a polished base with bronzed eyes, luminous eyelids, softly defined features, lashes, and a bolder lip."
   }
 };
 
 const $ = (id) => document.getElementById(id);
 let currentStep = 0;
 let activeTutorialKey = "atHome";
+
+const accessSessionKey = "moms-makeup-guide-unlocked";
+const accessPasswordHash = "6aa6abee0cc42dcb315a5bdb715156b0dccb3a7073e8a8452c80ca7595484dbd";
+
+async function hashAccessPassword(value) {
+  const bytes = new TextEncoder().encode(value);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function unlockSite() {
+  sessionStorage.setItem(accessSessionKey, "yes");
+  document.body.classList.remove("is-locked");
+  $("lockScreen").hidden = true;
+  $("passwordError").hidden = true;
+  $("sitePassword").value = "";
+  $("sitePassword").type = "password";
+  $("eyeOpenIcon").hidden = false;
+  $("eyeClosedIcon").hidden = true;
+  $("togglePassword").setAttribute("aria-pressed", "false");
+  $("togglePassword").setAttribute("aria-label", "Show password");
+  $("homeButton").focus({ preventScroll: true });
+}
+
+$("togglePassword").addEventListener("click", () => {
+  const passwordInput = $("sitePassword");
+  const willShow = passwordInput.type === "password";
+  passwordInput.type = willShow ? "text" : "password";
+  $("eyeOpenIcon").hidden = willShow;
+  $("eyeClosedIcon").hidden = !willShow;
+  $("togglePassword").setAttribute("aria-pressed", String(willShow));
+  $("togglePassword").setAttribute("aria-label", willShow ? "Hide password" : "Show password");
+  passwordInput.focus();
+});
+
+$("unlockForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const passwordInput = $("sitePassword");
+  const submittedHash = await hashAccessPassword(passwordInput.value);
+
+  if (submittedHash === accessPasswordHash) {
+    unlockSite();
+    return;
+  }
+
+  $("passwordError").hidden = false;
+  passwordInput.value = "";
+  passwordInput.focus();
+});
+
+if (sessionStorage.getItem(accessSessionKey) === "yes") {
+  unlockSite();
+} else {
+  requestAnimationFrame(() => $("sitePassword").focus());
+}
 
 function showView(view) {
   $("homeView").hidden = view !== "home";
@@ -968,7 +1070,7 @@ function renderStep() {
   $("nextStep").setAttribute("aria-label", nextLabel);
   $("nextStep").title = nextLabel;
   $("tutorialName").textContent = tutorial.name;
-  document.title = `${step.title} · Mom's Makeup Guide`;
+  document.title = "Ready With Swati";
 }
 
 function startTutorial(key = activeTutorialKey) {
@@ -981,6 +1083,7 @@ function startTutorial(key = activeTutorialKey) {
 $("startTutorial").addEventListener("click", () => startTutorial("atHome"));
 $("startEverydayTutorial").addEventListener("click", () => startTutorial("everyday"));
 $("startWeddingTutorial").addEventListener("click", () => startTutorial("wedding"));
+$("startDateNightGirlsNightTutorial").addEventListener("click", () => startTutorial("dateNightGirlsNight"));
 $("restartTutorial").addEventListener("click", () => startTutorial(activeTutorialKey));
 $("finishRestart").addEventListener("click", () => startTutorial(activeTutorialKey));
 $("previousStep").addEventListener("click", () => {
@@ -1002,13 +1105,13 @@ $("nextStep").addEventListener("click", () => {
     $("finishTitle").textContent = tutorial.finishTitle;
     $("finishDescription").textContent = tutorial.finishDescription;
     showView("finish");
-    document.title = "Finished look · Mom's Makeup Guide";
+    document.title = "Ready With Swati";
   }
 });
 
 function goHome() {
   showView("home");
-  document.title = "Mom's Makeup Guide";
+  document.title = "Ready With Swati";
 }
 
 $("homeButton").addEventListener("click", goHome);

@@ -5,20 +5,51 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#782f4a" />
     <meta name="description" content="Simple, personalized makeup tutorials with step-by-step face maps, products, brushes, and blending directions." />
-    <title>Mom's Makeup Guide</title>
+    <title>Ready With Swati</title>
+    <link rel="icon" type="image/svg+xml" href="public/assets/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
   </head>
-  <body>
+  <body class="is-locked">
+    <section class="lock-screen" id="lockScreen" aria-labelledby="lockTitle">
+      <div class="lock-card">
+        <span class="lock-mark" aria-hidden="true">S</span>
+        <h1 id="lockTitle">Ready With Swati</h1>
+        <p class="lock-subtitle">Mom's Makeup Guide</p>
+        <p class="lock-intro">Enter the password to view this personal makeup guide.</p>
+        <form class="lock-form" id="unlockForm" novalidate>
+          <label for="sitePassword">Password</label>
+          <div class="password-field">
+            <input id="sitePassword" name="password" type="password" autocomplete="current-password" spellcheck="false" required />
+            <button class="password-toggle" id="togglePassword" type="button" aria-pressed="false" aria-label="Show password">
+              <svg id="eyeOpenIcon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z" />
+                <circle cx="12" cy="12" r="2.75" />
+              </svg>
+              <svg id="eyeClosedIcon" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <path d="M3 3l18 18" />
+                <path d="M10.6 6.15A10.8 10.8 0 0 1 12 6c6 0 9.5 6 9.5 6a15.4 15.4 0 0 1-2.2 2.9M6.2 6.2C3.8 8 2.5 12 2.5 12s3.5 6 9.5 6a9.6 9.6 0 0 0 3.1-.5" />
+                <path d="M10.05 10.05A2.75 2.75 0 0 0 13.95 13.95" />
+              </svg>
+            </button>
+          </div>
+          <button class="primary-button" type="submit">Open guide</button>
+          <p class="lock-error" id="passwordError" role="alert" hidden>That password is not correct. Please try again.</p>
+        </form>
+      </div>
+    </section>
     <a class="skip-link" href="#main">Skip to the tutorial</a>
     <header class="site-header">
       <button class="brand" id="homeButton" type="button" aria-label="Go to tutorial choices">
-        <span class="brand-mark" aria-hidden="true">M</span>
-        <span>Mom's Makeup Guide</span>
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-copy">
+          <span class="brand-title">Ready With Swati</span>
+          <span class="brand-subtitle">Mom's Makeup Guide</span>
+        </span>
       </button>
-      <span class="header-note">Made just for you</span>
+      <span class="header-note">Merry Christmas!</span>
     </header>
 
     <main id="main">
@@ -30,13 +61,13 @@
         </div>
 
         <div class="look-grid" aria-label="Makeup tutorials">
-          <button class="look-card featured" id="startTutorial" type="button">
-            <span class="look-image-wrap">
+          <button class="look-card available-look" id="startTutorial" type="button">
+            <span class="look-image-wrap compact-cover">
               <img src="public/assets/covers/at-home-get-together.png" alt="Natural makeup look for an at-home get-together" />
-              <span class="ready-pill">Ready to try</span>
+              <span class="ready-pill">15 minutes</span>
             </span>
             <span class="look-card-copy">
-              <span class="look-kicker">Soft &amp; natural · about 20 minutes</span>
+              <span class="look-kicker">Soft &amp; natural</span>
               <strong>At-Home Get-Together</strong>
               <span>Hydrated skin, soft cheeks, temple warmth, and precise glow.</span>
               <span class="start-label">Start this tutorial</span>
@@ -46,10 +77,10 @@
           <button class="look-card available-look" id="startEverydayTutorial" type="button">
             <span class="look-image-wrap compact-cover">
               <img src="public/assets/covers/everyday-wear.png" alt="Soft everyday makeup look" />
-              <span class="ready-pill">6 easy steps</span>
+              <span class="ready-pill">8 minutes</span>
             </span>
             <span class="look-card-copy">
-              <span class="look-kicker">Light &amp; quick · about 8 minutes</span>
+              <span class="look-kicker">Light &amp; quick</span>
               <strong>Everyday Wear</strong>
                 <span>Skin tint, concealer, blush, subtle nose contour, tidy brows, and an optional sheer lip.</span>
               <span class="start-label">Start this tutorial</span>
@@ -57,24 +88,28 @@
           </button>
           <button class="look-card available-look" id="startWeddingTutorial" type="button">
             <span class="look-image-wrap compact-cover">
-              <img src="public/assets/covers/indian-wedding.jpg" alt="Polished wedding makeup look" />
-              <span class="ready-pill">Full routine</span>
+              <img src="public/assets/covers/wedding-antique-rose.png" alt="Polished wedding makeup look with elegant antique rose lips" />
+              <span class="ready-pill">25 minutes</span>
             </span>
             <span class="look-card-copy">
-              <span class="look-kicker">Polished &amp; glowing · about 25 minutes</span>
+              <span class="look-kicker">Polished &amp; glowing</span>
               <strong>Wedding</strong>
               <span>A complete look using the full product set, with softly defined eyes and precise highlighting.</span>
               <span class="start-label">Start this tutorial</span>
             </span>
           </button>
-          <article class="look-card coming-soon" aria-label="Dinner date tutorial, coming soon">
-            <span class="placeholder-art" aria-hidden="true">Dinner</span>
-            <span class="look-card-copy"><strong>Dinner Date</strong><span>Cover photo coming soon</span></span>
-          </article>
-          <article class="look-card coming-soon" aria-label="Evening with friends tutorial, coming soon">
-            <span class="placeholder-art" aria-hidden="true">Evening</span>
-            <span class="look-card-copy"><strong>Evening with Friends</strong><span>Cover photo coming soon</span></span>
-          </article>
+          <button class="look-card available-look" id="startDateNightGirlsNightTutorial" type="button">
+            <span class="look-image-wrap compact-cover">
+              <img src="public/assets/covers/night-out-champagne-shimmer.png" alt="Warm night-out makeup look with soft champagne eyelid shimmer" />
+              <span class="ready-pill">25 minutes</span>
+            </span>
+            <span class="look-card-copy">
+              <span class="look-kicker">Warm &amp; bold</span>
+              <strong>Date Night / Girls Night</strong>
+              <span>Bronzed eyes, luminous lids, defined lashes, and a bolder lip.</span>
+              <span class="start-label">Start this tutorial</span>
+            </span>
+          </button>
         </div>
       </section>
 
