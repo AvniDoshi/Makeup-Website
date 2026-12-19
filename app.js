@@ -257,6 +257,48 @@ const atHomeSteps = [
     overlay: overlay.glow
   },
   {
+    category: "Brows",
+    title: "Brush the brows upward and shape",
+    instruction: "Use e.l.f. clear brow gel to brush the front of each brow upward, then angle the hairs outward as you move toward the tail.",
+    amount: "How much: wipe excess gel from the wand before touching the brows.",
+    product: "e.l.f. Clear Brow & Lash Mascara",
+    productPhoto: productImages.browGel,
+    productImage: paths.products,
+    tool: "Built-in brow spoolie",
+    toolImage: paths.products,
+    blendTitle: "No",
+    blend: "No blending is needed after the brow gel. Shape the hairs during application, then leave them in place.",
+    overlay: overlay.brows
+  },
+  {
+    category: "Lashes",
+    title: "Curl the upper lashes",
+    instruction: "Open the lash curler, place the upper lashes gently inside at the roots, and squeeze softly. Repeat once at the middle of the lashes.",
+    amount: "How much: two gentle squeezes per eye, never pull.",
+    product: "Eyelash curler",
+    productPhoto: productImages.lashCurler,
+    productImage: paths.mascara,
+    tool: "Eyelash curler",
+    toolImage: productImages.lashCurler,
+    blendTitle: "No",
+    blend: "Curl before mascara only. Release the curler fully before moving it away from the eye.",
+    overlay: overlay.lashCurl
+  },
+  {
+    category: "Mascara",
+    title: "Apply mascara",
+    instruction: "Place the Maybelline Sky High wand at the roots of the upper lashes. Wiggle once, then pull upward through the tips. Separate any clumps while the mascara is still wet.",
+    amount: "How much: one even coat; add a second coat only to the outer upper lashes.",
+    product: "Maybelline Lash Sensational Sky High Mascara",
+    productPhoto: productImages.mascara,
+    productImage: paths.mascara,
+    tool: "Mascara wand",
+    toolImage: paths.mascara,
+    blendTitle: "No",
+    blend: "No blending is needed after application.",
+    overlay: overlay.lashes
+  },
+  {
     category: "Set",
     title: "Mist the whole face",
     instruction: "Shake the e.l.f. setting spray. Close the eyes and mist evenly over the entire face from about six inches away. Let it air-dry without touching the face.",
@@ -804,9 +846,15 @@ function productDisplay(step) {
 }
 
 function toolDisplay(step) {
+  const name = step.tool.toLowerCase();
+  if (name.includes("concealer") && name.includes("beauty blender")) {
+    return {
+      sources: [brushImages.calaConcealer, toolImages.beautyBlender],
+      labels: ["Cala concealer brush", "Damp beauty blender"]
+    };
+  }
   if (step.toolPhoto) return { source: step.toolPhoto, fit: "contain" };
   if (step.toolIcon) return { icon: step.toolIcon };
-  const name = step.tool.toLowerCase();
   if (name.includes("m243") && name.includes("nose contour")) {
     return {
       sources: [brushImages.m243, brushImages.calaNoseContour],
