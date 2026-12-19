@@ -524,7 +524,6 @@ const weddingSteps = [
     productImage: paths.productsBoxes,
     tool: "Damp beauty blender, then powder puff",
     toolImage: paths.brushSet,
-    toolIcon: "◯",
     blendTitle: "Yes: blender first, puff second",
     blend: "Use the blender until concealer is smooth. With the puff, press and lift; never drag powder across the skin.",
     overlay: overlay.weddingPowder
