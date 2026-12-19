@@ -52,6 +52,11 @@ const brushImages = {
   calaConcealer: "public/assets/brush-images/cala-concealer.png"
 };
 
+const toolImages = {
+  beautyBlender: "public/assets/tool-images/beauty-blender.png",
+  powderPuff: "public/assets/tool-images/powder-puff.png"
+};
+
 const productCrops = {
   glazingMilk: { x: 76, y: 34, zoom: 4.2 },
   primer: { x: 69, y: 69, zoom: 4.5 },
@@ -619,8 +624,8 @@ const weddingSteps = [
     productImage: paths.products,
     tool: "Built-in brow spoolie",
     toolImage: paths.products,
-    blendTitle: "Yes: shape while the gel is wet",
-    blend: "Use the clean side of the spoolie to separate any hairs that clump together.",
+    blendTitle: "No",
+    blend: "No blending is needed after the brow gel. Shape the hairs during application, then leave them in place.",
     overlay: overlay.brows
   },
   {
@@ -732,8 +737,9 @@ function toolDisplay(step) {
   if (name.includes("nose contour")) return { source: brushImages.calaNoseContour, fit: "contain" };
   if (name.includes("bronzer")) return { source: brushImages.calaBronzer, fit: "contain" };
   if (name.includes("concealer")) return { source: brushImages.calaConcealer, fit: "contain" };
-  if (name.includes("powder puff")) return { icon: "◯" };
-  if (name.includes("beauty blender")) return { icon: "💧" };
+  if (name.includes("beauty blender") && name.includes("powder puff")) return { sources: [toolImages.beautyBlender, toolImages.powderPuff] };
+  if (name.includes("powder puff")) return { source: toolImages.powderPuff, fit: "contain" };
+  if (name.includes("beauty blender")) return { source: toolImages.beautyBlender, fit: "contain" };
   if (name.includes("fingertip") || name.includes("finger")) return { icon: "☝️" };
   if (name.includes("brow brush") || name.includes("brow spoolie")) return { source: productImages.browGel, fit: "contain" };
   if (name.includes("mascara wand")) return { source: productImages.mascara, fit: "contain" };
@@ -750,8 +756,18 @@ function setFocusedVisual(img, display, label) {
   box.dataset.icon = display.icon || "";
   if (display.icon) {
     box.style.backgroundImage = "none";
+    box.style.backgroundRepeat = "no-repeat";
     img.removeAttribute("src");
     img.alt = "";
+    return;
+  }
+  if (display.sources) {
+    img.src = display.sources[0];
+    img.alt = label;
+    box.style.backgroundImage = display.sources.map((source) => `url("${source}")`).join(", ");
+    box.style.backgroundSize = "48% 88%, 48% 88%";
+    box.style.backgroundPosition = "left center, right center";
+    box.style.backgroundRepeat = "no-repeat, no-repeat";
     return;
   }
   img.src = display.source;
@@ -759,6 +775,7 @@ function setFocusedVisual(img, display, label) {
   box.style.backgroundImage = `url("${display.source}")`;
   box.style.backgroundSize = display.focus ? `${display.focus.zoom * 100}% auto` : (display.fit || "cover");
   box.style.backgroundPosition = display.focus ? `${display.focus.x}% ${display.focus.y}%` : "center";
+  box.style.backgroundRepeat = "no-repeat";
 }
 
 function faceGuideForStep(step) {
