@@ -671,7 +671,7 @@ const tutorials = {
     finishDescription: "A sheer skin tint, soft Rhode blush, subtle nose contour, and a light rose lip, nothing extra."
   },
   wedding: {
-    name: "Indian Wedding",
+    name: "Wedding",
     steps: weddingSteps,
     cover: "public/assets/covers/indian-wedding.jpg",
     finishTitle: "Polished, luminous, and wedding ready.",
@@ -816,7 +816,6 @@ $("nextStep").addEventListener("click", () => {
   if (currentStep < steps.length - 1) {
     currentStep += 1;
     renderStep();
-    window.scrollTo({ top: 0, behavior: "smooth" });
   } else {
     $("finishImage").src = tutorial.cover;
     $("finishImage").alt = `Finished ${tutorial.name} makeup look`;
@@ -833,7 +832,6 @@ function goHome() {
 }
 
 $("homeButton").addEventListener("click", goHome);
-$("backToLooks").addEventListener("click", goHome);
 $("finishHome").addEventListener("click", goHome);
 
 renderStep();
