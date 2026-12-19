@@ -132,7 +132,7 @@ const atHomeSteps = [
     amount: "How much: a few dots, do not paint a full triangle.",
     product: "Tower 28 concealer",
     productImage: paths.products,
-    tool: "Cala concealer brush, then damp beauty blender",
+    tool: "Cala concealer brush + beauty blender",
     toolPhoto: brushImages.calaConcealer,
     toolImage: paths.brushSet,
     blendTitle: "Yes: damp beauty blender",
@@ -330,7 +330,7 @@ const legacyWeddingSteps = [
     amount: "How much: two or three dots under each eye, plus only what is needed elsewhere.",
     product: "Tower 28 concealer",
     productImage: paths.products,
-    tool: "Cala concealer brush, then damp beauty blender",
+    tool: "Cala concealer brush + beauty blender",
     toolPhoto: brushImages.calaConcealer,
     toolImage: paths.brushSet,
     blendTitle: "Yes: beauty blender",
@@ -501,7 +501,7 @@ const weddingSteps = [
     product: "Tower 28 Swipe Serum Concealer",
     productPhoto: productImages.concealer,
     productImage: paths.products,
-    tool: "Cala concealer brush, then damp beauty blender",
+    tool: "Cala concealer brush + beauty blender",
     toolPhoto: brushImages.calaConcealer,
     toolImage: paths.brushSet,
     toolIcon: "💧",
@@ -723,8 +723,8 @@ function productDisplay(step) {
 }
 
 function toolDisplay(step) {
-  if (step.toolIcon) return { icon: step.toolIcon };
   if (step.toolPhoto) return { source: step.toolPhoto, fit: "contain" };
+  if (step.toolIcon) return { icon: step.toolIcon };
   const name = step.tool.toLowerCase();
   if (name.includes("m105")) return { source: brushImages.m105, fit: "contain" };
   if (name.includes("m104")) return { source: brushImages.m104, fit: "contain" };
