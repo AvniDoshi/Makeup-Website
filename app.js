@@ -47,9 +47,9 @@ const brushImages = {
   m105: "public/assets/brush-images/morphe-m105.png",
   m243: "public/assets/brush-images/morphe-m243.png",
   m104: "public/assets/brush-images/morphe-m104.png",
-  calaNoseContour: "public/assets/brush-images/cala-nose-contour.png",
-  calaBronzer: "public/assets/brush-images/cala-bronzer.png",
-  calaConcealer: "public/assets/brush-images/cala-concealer.png"
+  calaNoseContour: "public/assets/brush-images/cala-concealer.png",
+  calaBronzer: "public/assets/brush-images/cala-nose-contour.png",
+  calaConcealer: "public/assets/brush-images/cala-bronzer.png"
 };
 
 const toolImages = {
@@ -826,6 +826,9 @@ function renderStep() {
   setFocusedVisual($("productImage"), productDisplay(step), `Photo of ${step.product}`);
   $("toolName").textContent = step.tool;
   setFocusedVisual($("toolImage"), toolDisplay(step), `Picture of ${step.tool}`);
+  const toolIsPartOfTheProduct = /eyelash curler|mascara wand|built-in brow (brush|spoolie)/i.test(step.tool);
+  $("toolCard").hidden = toolIsPartOfTheProduct;
+  $("detailGrid").classList.toggle("single-detail", toolIsPartOfTheProduct);
   $("blendTitle").textContent = step.blendTitle;
   $("blendInstruction").textContent = step.blend;
   $("faceGuideImage").src = faceGuideForStep(step);
