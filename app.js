@@ -43,6 +43,15 @@ const productImages = {
   lip: "public/assets/product-images/estee-lauder-rose-lipstick.png"
 };
 
+const brushImages = {
+  m105: "public/assets/brush-images/morphe-m105.png",
+  m243: "public/assets/brush-images/morphe-m243.png",
+  m104: "public/assets/brush-images/morphe-m104.png",
+  calaNoseContour: "public/assets/brush-images/cala-nose-contour.png",
+  calaBronzer: "public/assets/brush-images/cala-bronzer.png",
+  calaConcealer: "public/assets/brush-images/cala-concealer.png"
+};
+
 const productCrops = {
   glazingMilk: { x: 76, y: 34, zoom: 4.2 },
   primer: { x: 69, y: 69, zoom: 4.5 },
@@ -123,7 +132,8 @@ const atHomeSteps = [
     amount: "How much: a few dots, do not paint a full triangle.",
     product: "Tower 28 concealer",
     productImage: paths.products,
-    tool: "Damp beauty blender",
+    tool: "Cala concealer brush, then damp beauty blender",
+    toolPhoto: brushImages.calaConcealer,
     toolImage: paths.brushSet,
     blendTitle: "Yes: damp beauty blender",
     blend: "Bounce gently from the outer edge inward. Do not rub or drag the skin.",
@@ -188,7 +198,7 @@ const atHomeSteps = [
     title: "Press on a soft rose lip",
     instruction: "Apply a rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
     amount: "How much: one light layer, keep the natural lip color showing through.",
-    product: "Estée Lauder rose lipstick",
+    product: "A rose colored lipstick",
     productPhoto: productImages.lip,
     productImage: paths.products,
     tool: "Clean fingertip",
@@ -249,7 +259,7 @@ const everydaySteps = [
     product: "Dior Forever Skin Contour Stick",
     productPhoto: productImages.contour,
     productImage: paths.products,
-    tool: "Morphe M243 contour brush",
+    tool: "Small Cala nose contour brush",
     toolImage: paths.morpheBrushes,
     blendTitle: "Yes: small contour brush",
     blend: "Use the M243 to blend each line downward and inward. Finish by tapping once with the beauty blender so no hard line remains.",
@@ -260,7 +270,7 @@ const everydaySteps = [
     title: "Finish with a light lip",
     instruction: "Apply a rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
     amount: "How much: one sheer layer.",
-    product: "Estée Lauder rose lipstick",
+    product: "A rose colored lipstick",
     productPhoto: productImages.lip,
     productImage: paths.products,
     tool: "Clean fingertip",
@@ -320,7 +330,8 @@ const legacyWeddingSteps = [
     amount: "How much: two or three dots under each eye, plus only what is needed elsewhere.",
     product: "Tower 28 concealer",
     productImage: paths.products,
-    tool: "Damp beauty blender",
+    tool: "Cala concealer brush, then damp beauty blender",
+    toolPhoto: brushImages.calaConcealer,
     toolImage: paths.brushSet,
     blendTitle: "Yes: beauty blender",
     blend: "Bounce from the outer edge inward.",
@@ -334,7 +345,7 @@ const legacyWeddingSteps = [
     product: "Dior Forever Skin Contour Stick",
     productPhoto: productImages.contour,
     productImage: paths.products,
-    tool: "Morphe M243 contour brush",
+    tool: "Small Cala nose contour brush",
     toolImage: paths.morpheBrushes,
     blendTitle: "Yes: contour brush, then blender",
     blend: "Blend inward with the M243, then tap once over each side with the beauty blender.",
@@ -399,7 +410,7 @@ const legacyWeddingSteps = [
     title: "Add the rose lip",
     instruction: "Apply a rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
     amount: "How much: one even layer, blotted once.",
-    product: "Estée Lauder rose lipstick",
+    product: "A rose colored lipstick",
     productPhoto: productImages.lip,
     productImage: paths.products,
     tool: "Clean fingertip",
@@ -490,7 +501,8 @@ const weddingSteps = [
     product: "Tower 28 Swipe Serum Concealer",
     productPhoto: productImages.concealer,
     productImage: paths.products,
-    tool: "Applicator, then damp beauty blender",
+    tool: "Cala concealer brush, then damp beauty blender",
+    toolPhoto: brushImages.calaConcealer,
     toolImage: paths.brushSet,
     toolIcon: "💧",
     blendTitle: "Yes: damp beauty blender",
@@ -520,7 +532,7 @@ const weddingSteps = [
     product: "Dior Forever Skin Contour Stick",
     productPhoto: productImages.contour,
     productImage: paths.products,
-    tool: "Morphe M243 contour brush",
+    tool: "Morphe M243 and small Cala nose contour brush",
     toolImage: paths.morpheBrushes,
     blendTitle: "Yes: M243, small Cala brush, then blender",
     blend: "Blend the cheek and jaw lines with the Morphe M243. Use the smaller Cala contour brush only on the nose, following the marks. Finish by bouncing a beauty blender over every edge.",
@@ -644,7 +656,7 @@ const weddingSteps = [
     title: "Finish with the rose lip",
     instruction: "Apply a rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
     amount: "How much: one even layer, then blot once.",
-    product: "Estée Lauder rose lipstick",
+    product: "A rose colored lipstick",
     productPhoto: productImages.lip,
     productImage: paths.products,
     tool: "Clean fingertip",
@@ -712,10 +724,14 @@ function productDisplay(step) {
 
 function toolDisplay(step) {
   if (step.toolIcon) return { icon: step.toolIcon };
+  if (step.toolPhoto) return { source: step.toolPhoto, fit: "contain" };
   const name = step.tool.toLowerCase();
-  if (name.includes("m105")) return { source: paths.morpheBrushes, focus: brushCrops.blush };
-  if (name.includes("m104")) return { source: paths.morpheBrushes, focus: brushCrops.foundation };
-  if (name.includes("m243")) return { source: paths.morpheBrushes, focus: brushCrops.contour };
+  if (name.includes("m105")) return { source: brushImages.m105, fit: "contain" };
+  if (name.includes("m104")) return { source: brushImages.m104, fit: "contain" };
+  if (name.includes("m243")) return { source: brushImages.m243, fit: "contain" };
+  if (name.includes("nose contour")) return { source: brushImages.calaNoseContour, fit: "contain" };
+  if (name.includes("bronzer")) return { source: brushImages.calaBronzer, fit: "contain" };
+  if (name.includes("concealer")) return { source: brushImages.calaConcealer, fit: "contain" };
   if (name.includes("powder puff")) return { icon: "◯" };
   if (name.includes("beauty blender")) return { icon: "💧" };
   if (name.includes("fingertip") || name.includes("finger")) return { icon: "☝️" };
