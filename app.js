@@ -20,7 +20,9 @@ const faceGuides = {
   brows: "public/assets/face-guides/brows.png",
   lashCurler: "public/assets/face-guides/lash-curler.png",
   mascara: "public/assets/face-guides/mascara.png",
-  lips: "public/assets/face-guides/lips.png"
+  lips: "public/assets/face-guides/lips.png",
+  everydayConcealer: "public/assets/face-guides/everyday-concealer.png",
+  everydayNoseContour: "public/assets/face-guides/everyday-nose-contour.png"
 };
 
 // Clean, individual product shots from the brands' online product pages.
@@ -244,11 +246,28 @@ const everydaySteps = [
     overlay: overlay.fullFace
   },
   {
+    category: "Concealer",
+    title: "Add concealer only where needed",
+    instruction: "Place three tiny dots beneath each eye, leaving a small gap below the lower lash line. Add one tiny dot only to any other spot that needs covering.",
+    amount: "How much: three dots beneath each eye and one tiny dot per correction spot.",
+    product: "Tower 28 Swipe Serum Concealer",
+    productPhoto: productImages.concealer,
+    productImage: paths.products,
+    tool: "Cala concealer brush + beauty blender",
+    toolPhoto: brushImages.calaConcealer,
+    toolImage: paths.brushSet,
+    blendTitle: "Yes: damp beauty blender",
+    blend: "Tap each dot upward toward the eye, then bounce over any corrected spots. Do not add concealer anywhere else.",
+    faceGuide: faceGuides.everydayConcealer,
+    overlay: overlay.underEyes
+  },
+  {
     category: "Blush",
     title: "Tap on Rhode blush",
     instruction: "Place the Rhode blush in Tan Line on the high, outer half of each cheek. Keep it soft and lifted rather than bringing it close to the nose.",
     amount: "How much: one light tap per cheek.",
     product: "Rhode cheek color, Tan Line",
+    productPhoto: productImages.rhodeBlush,
     productImage: paths.productsBoxes,
     tool: "Morphe M105 blush brush",
     toolImage: paths.morpheBrushes,
@@ -259,7 +278,7 @@ const everydaySteps = [
   {
     category: "Contour",
     title: "Add a little nose contour",
-    instruction: "Place two very thin contour lines down the sides of the nose, beginning below the inner brows. Add the smallest curved line beneath the tip.",
+    instruction: "Draw two short, thin lines down the sides of the nose. Add one short line across the nose just above the tip and one curved line beneath the tip to create a button-nose shape. Do not extend the side lines up to the brows.",
     amount: "How much: barely touch the product before applying, this should look like a soft shadow.",
     product: "Dior Forever Skin Contour Stick",
     productPhoto: productImages.contour,
@@ -267,13 +286,28 @@ const everydaySteps = [
     tool: "Small Cala nose contour brush",
     toolImage: paths.morpheBrushes,
     blendTitle: "Yes: small contour brush",
-    blend: "Use the M243 to blend each line downward and inward. Finish by tapping once with the beauty blender so no hard line remains.",
+    blend: "Use the small Cala nose contour brush to soften each line while keeping the button-nose shape visible. Finish by tapping once with the beauty blender so no hard edge remains.",
+    faceGuide: faceGuides.everydayNoseContour,
     overlay: overlay.nose
   },
   {
-    category: "Lips",
-    title: "Finish with a light lip",
-    instruction: "Apply a rose lip color across the lips, beginning at the center and moving outward. Keep the outline soft rather than sharply drawn.",
+    category: "Brows",
+    title: "Brush the brows upward and shape",
+    instruction: "Use e.l.f. clear brow gel to brush the front of each brow upward, then angle the hairs outward as you move toward the tail.",
+    amount: "How much: wipe excess gel from the wand before touching the brows.",
+    product: "e.l.f. Clear Brow & Lash Mascara",
+    productPhoto: productImages.browGel,
+    productImage: paths.products,
+    tool: "Built-in brow spoolie",
+    toolImage: paths.products,
+    blendTitle: "No",
+    blend: "No blending is needed after the brow gel. Shape the hairs during application, then leave them in place.",
+    overlay: overlay.brows
+  },
+  {
+    category: "Optional lip",
+    title: "Optional: finish with a light or sheer lip",
+    instruction: "If you want a little more color, apply a light or sheer rose lip color from the center of the lips outward. Keep the outline soft and skip this step if you prefer.",
     amount: "How much: one sheer layer.",
     product: "A rose colored lipstick",
     productPhoto: productImages.lip,
@@ -281,7 +315,7 @@ const everydaySteps = [
     tool: "Clean fingertip",
     toolImage: paths.products,
     blendTitle: "Yes: fingertip",
-    blend: "Tap around the edges, blot once, and add one final touch of lipstick again only at the center of the lips.",
+    blend: "Tap around the edges, blot once, and add one final touch of lipstick only at the center of the lips.",
     overlay: overlay.lips
   }
 ];
@@ -684,7 +718,7 @@ const tutorials = {
     steps: everydaySteps,
     cover: "public/assets/covers/everyday-wear.png",
     finishTitle: "Easy, polished, and still completely natural.",
-    finishDescription: "A sheer skin tint, soft Rhode blush, subtle nose contour, and a light rose lip, nothing extra."
+    finishDescription: "A sheer skin tint, light under-eye concealer, soft Rhode blush, subtle button-nose contour, tidy brows, and an optional sheer lip."
   },
   wedding: {
     name: "Wedding",
@@ -797,6 +831,7 @@ function setFocusedVisual(img, display, label) {
 }
 
 function faceGuideForStep(step) {
+  if (step.faceGuide) return step.faceGuide;
   const description = `${step.category} ${step.title} ${step.product}`.toLowerCase();
   if (description.includes("powder blush") || description.includes("soft focus blurring blush")) return faceGuides.powderBlush;
   if (description.includes("setting spray") || description.includes("glazing milk") || description.includes("lotion") || description.includes("skin tint")) return faceGuides.wholeFace;
